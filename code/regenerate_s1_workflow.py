@@ -59,13 +59,13 @@ fig.suptitle('Multi-omics workflow overview', fontsize=14, fontweight='bold', y=
 # ============ Row 1: Input data ============
 in_xs = [X0 + i*(IN_W + IN_GAP) for i in range(4)]
 box(in_xs[0], IN_Y, IN_W, IN_H,
-    'GSE235729\n32 GV oocytes, matched\nRNA-seq + WGBS (44 CGmap)', '#EAF2FA', fs=8.5)
+    'GSE234116 / GSE235729\n32 GV oocytes, matched\nRNA-seq + WGBS (44 CGmap)', '#EAF2FA', fs=8.5)
 box(in_xs[1], IN_Y, IN_W, IN_H,
     'GSE168106\npreimplantation atlas\nE0\u2013E10 (in vivo backbone)', '#EAF2FA', fs=8.5)
 box(in_xs[2], IN_Y, IN_W, IN_H,
     'GSE44183\nhuman / mouse\npreimplantation RNA-seq', '#EAF2FA', fs=8.5)
 box(in_xs[3], IN_Y, IN_W, IN_H,
-    'SRP301735 / GSE164812\n42-sample PA / IVF\nbulk RNA-seq', '#EAF2FA', fs=8.5)
+    'SRP301735 / GSE164812\n42 single-cell libraries\nPA / IVF (20 embryos)', '#EAF2FA', fs=8.5)
 
 # ============ Row 2: Analyses (6 parallel) ============
 an_xs = [X0 + i*(AN_W + AN_GAP) for i in range(6)]
@@ -80,14 +80,14 @@ box(an_xs[3], AN_Y, AN_W, AN_H,
 box(an_xs[4], AN_Y, AN_W, AN_H,
     'Waddington OT\n(atlas backbone +\nIVF/PA displacement)\nGSE168106\n+ IVF/PA', '#FCE4D6', fs=7.6)
 box(an_xs[5], AN_Y, AN_W, AN_H,
-    'PA/IVF module\nreanalysis\n(F1/F3/F4/F6 vs PA,\nstage-adjusted)\nSRP301735', '#FFF2CC', fs=7.6)
+    'PA/IVF module\nreanalysis\n(F1/F2/F4/F6 vs PA,\nstage-adjusted)\nSRP301735', '#FFF2CC', fs=7.6)
 an_cx  = [x + AN_W/2 for x in an_xs]
 an_top = AN_Y + AN_H + PAD
 an_bot = AN_Y
 
 # ============ Row 3: Outcome (same full span) ============
 box(X0, OUT_Y, WIDTH, OUT_H,
-    'Candidate maternal-associated modules (F1\u2013F7)\nwith module-level PA vs IVF differences\n(F1 heterogeneous; F3 stage-declining set reduced in PA)',
+    'Candidate maternal-associated modules (F1\u2013F7)\nwith module-level PA vs IVF differences\n(F1 methylation-dominant; F4 zygotic-activation set reduced in PA)',
     '#DDEBD2', fs=9.5)
 
 # ============ Arrows: inputs -> analyses ============

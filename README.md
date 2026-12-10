@@ -100,11 +100,49 @@ pip install -r requirements.txt
 
 ## Usage
 
-1. Download raw data from GEO/SRA into `data/raw/`.
-2. **Edit the hard-coded local paths** in the scripts to match your environment:
-   - `code/cgmap_to_gene_v2.py` — variables `CG_DIR`, `GTF`, `OUT` (top of file)
-   - `code/run_pipeline.sh` — variables `BIN`, `SRADIR`, `TMP`, `LOGDIR`, `OUTDIR`
-3. Run the individual scripts in `code/` as needed (see descriptions below).
+### Two tiers of reproducibility
+
+The scripts fall into two groups, and it matters which one a given script
+belongs to.
+
+**Tier 1 — runs on the archived data alone.** These scripts read only files in
+`processed/` and reproduce the numbers reported in the manuscript: the four
+gene-set permutation tests (`verify_table2_geneset_perm_v3.py`), the
+embryo-level summary and its BH column (`make_embryo_level_summary.py`,
+`m16d_nbglm_embryo_sensitivity_v3.py`), the atlas projections and their
+gene-identity null (`m26_projection_expr_matched_null.py`), the factor dynamics
+and stability metrics (`m25c_v3_lofo_bootstrap.py`), the genome-wide
+promoter-CpG test (`cpg_genomewide_mwu_v3.py`), the stage-matched displacement
+and OT sensitivity (`m5b_stage_matched_displacement.py`,
+`m5_wot_sensitivity_no_gse164812.py`), cross-species orthology
+(`m22_ortholog_crossspecies_v3.py`) and the stage-matched displacement and OT
+sensitivity (`m5b_stage_matched_displacement.py`,
+`m5_wot_sensitivity_no_gse164812.py`). Paths resolve relative to the archive, so
+these run after extraction without editing, provided the Python dependencies in
+`requirements.txt` are installed.
+
+**Tier 2 — additionally needs raw or external data.** These read files that are
+not redistributed here and must be obtained first:
+
+| Script | Extra input |
+| --- | --- |
+| `m16c_embryo_pseudobulk_deseq2_v3.py` | salmon quantification (`salmon_out/`), Sscrofa11.1 GTF, GSE164812 FPKM matrix |
+| `m16d_nbglm_embryo_sensitivity_v3.py` | same as above |
+| `m16_factor_go_enrichment_v3.py` | NCBI `gene2go.gz` (1.3 GB, all species) — place under `data/external/` |
+| `m22_ortholog_crossspecies_v3.py` | NCBI gene_info / ortholog tables under `data/external/` |
+| `m24_p1_stability_v3.py` | retrains MOFA+ (needs `mofapy2`); the archived stability tables make this optional |
+| `m2_*`, `m7_*`, `m10_*`, `m11_*`, `sra_*` | raw reads / CGmap files under `data/raw/`, plus salmon, sratoolkit and pySCENIC |
+
+For the Tier 2 scripts, download the raw data listed under *Data availability*
+into `data/raw/` and adjust the path variables at the top of each script
+(`BASE`, `ROOT`, `OUT`) to your environment. `code/cgmap_to_gene_v2.py` uses
+`CG_DIR`, `GTF`, `OUT`; `code/run_pipeline.sh` uses `BIN`, `SRADIR`, `TMP`,
+`LOGDIR`, `OUTDIR`.
+
+The v3 scripts that ship with a `_arch_base()` resolver at the top return the
+original hard-coded path whenever it exists and otherwise map it onto the
+extracted archive, so they behave identically on the original working tree and
+on a fresh extraction.
 
 ## Scripts (`code/`)
 

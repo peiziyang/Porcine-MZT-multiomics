@@ -13,10 +13,32 @@ Outputs (all in data/processed/m4_mofa/):
   m25_v3_atlas_projection_meth.csv
   m25_v3_stage_mean_rna.csv / m25_v3_stage_mean_meth.csv
 """
+
+# --- archive portability ---------------------------------------------------
+# The scripts were written against the author's local working tree. Every
+# hard-coded root passes through _arch_base(), which returns the original path
+# whenever it exists (so behaviour on the author's machine is unchanged) and
+# otherwise maps it onto the extracted archive.
+def _arch_base(p):
+    import os as _o
+    p = str(p)
+    if _o.path.exists(p):
+        return p
+    _archive = _o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))
+    _marker = "2026-07-27-11-58-27"
+    if _marker in p:
+        rel = p.split(_marker, 1)[1].lstrip("/\\").replace("\\", "/")
+        # the archive stores processed/ at the repository root, not under data/
+        if rel == "data" or rel.startswith("data/"):
+            rel = rel[4:].lstrip("/")
+        return _o.path.join(_archive, rel) if rel else _archive
+    return p
+# ---------------------------------------------------------------------------
+
 import pandas as pd, numpy as np, os
 from scipy.stats import spearmanr
 
-BASE = "E:/Workbuddy/2026-07-27-11-58-27/data/processed"
+BASE = _arch_base("E:/Workbuddy/2026-07-27-11-58-27/data/processed")
 OUT = f"{BASE}/m4_mofa"
 RNG = np.random.default_rng(42)
 NPERM = 1000

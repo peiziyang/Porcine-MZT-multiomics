@@ -1,0 +1,2 @@
+observed_loo_accuracy,n_classes,chance_level_balanced,n_perm,perm_mean_acc,perm_p95_acc,perm_max_acc,empirical_p_one_sided,seed
+0.25,5,0.2,600,0.19375,0.375,0.53125,0.3227953410981697,42

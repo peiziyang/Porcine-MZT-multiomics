@@ -23,6 +23,28 @@ Outputs (new *_v3 files; v2 products untouched):
   factor_go_enrichment_v3.csv
   factor_go_summary_v3.csv
 """
+
+# --- archive portability ---------------------------------------------------
+# The scripts were written against the author's local working tree. Every
+# hard-coded root passes through _arch_base(), which returns the original path
+# whenever it exists (so behaviour on the author's machine is unchanged) and
+# otherwise maps it onto the extracted archive.
+def _arch_base(p):
+    import os as _o
+    p = str(p)
+    if _o.path.exists(p):
+        return p
+    _archive = _o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))
+    _marker = "2026-07-27-11-58-27"
+    if _marker in p:
+        rel = p.split(_marker, 1)[1].lstrip("/\\").replace("\\", "/")
+        # the archive stores processed/ at the repository root, not under data/
+        if rel == "data" or rel.startswith("data/"):
+            rel = rel[4:].lstrip("/")
+        return _o.path.join(_archive, rel) if rel else _archive
+    return p
+# ---------------------------------------------------------------------------
+
 import os, gzip, sys
 import pandas as pd
 import numpy as np
@@ -30,11 +52,11 @@ from collections import defaultdict, Counter
 from scipy.stats import fisher_exact
 from statsmodels.stats.multitest import multipletests
 
-BASE   = "E:/Workbuddy/2026-07-27-11-58-27/data/processed/m4_mofa"
+BASE   = _arch_base("E:/Workbuddy/2026-07-27-11-58-27/processed/m4_mofa")
 # Original v2 used E:/迅雷下载/{Sus_scrofa.gene_info.gz,gene2go.gz}; those paths
 # no longer exist.  Use the equivalent local NCBI dumps that are present.
 GENE_INFO = f"{BASE}/../../external/ncbi_gene/Sus_scrofa.gene_info.gz"   # data/external/ncbi_gene/
-GENE2GO   = "E:/Workbuddy/2026-11-10-10-30-38/pig_esc_mining/ref_gene_sets/gene2go.gz"
+GENE2GO   = _arch_base("E:/Workbuddy/2026-11-10-10-30-38/pig_esc_mining/ref_gene_sets/gene2go.gz")
 
 # ============== 1. Load background genes + symbol->entrez mapping ==============
 print("Loading background + gene_info ...", flush=True)

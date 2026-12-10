@@ -1,13 +1,58 @@
-# Core Python dependencies (pip install -r requirements.txt)
+# Python dependencies for the Porcine-MZT-multiomics analysis code
+#
+# Install with:  pip install -r requirements.txt
+#
+# Grouped by role. The core group is enough to re-run the v3 analyses that
+# produce the numbers reported in the manuscript (gene-set permutation,
+# embryo-level NB-GLM, atlas projections and their null distributions,
+# promoter-CpG tests, cross-species orthology, factor dynamics).
+# The optional groups are only needed for the steps named in each comment.
+# Trained MOFA+ outputs are archived in processed/, so factor training is not
+# required to reproduce the downstream results.
+
+# --- core: array / tabular / statistics -----------------------------------
 pandas>=1.3
 numpy>=1.21
 scipy>=1.7
+statsmodels>=0.13        # negative-binomial GLM (m16d)
 
-# MOFA+ factor training (choose one):
-#   Python : pip install mofapy2
-#   R/Bioconductor: BiocManager::install("MOFA2")
-# (Trained MOFA outputs are already provided in processed/, so training is optional.)
+# --- modelling and ordination ---------------------------------------------
+scikit-learn>=1.0        # KMeans (m5_wot_sensitivity), PCA, classifiers
+umap-learn>=0.5          # UMAP embedding of the atlas (m2_harmony)
 
-# External command-line tools (install separately, NOT pip):
-#   salmon      : https://combine-lab.github.io/salmon/
-#   sratoolkit  : https://github.com/ncbi/sra-tools (provides fasterq-dump)
+# --- plotting (used by the figure-regeneration scripts) -------------------
+matplotlib>=3.4
+seaborn>=0.11            # optional styling in a few figure scripts
+adjustText>=0.8          # label de-overlap in volcano / scatter figures
+
+# --- MOFA+ -----------------------------------------------------------------
+# Required only to retrain the model (m24_p1_stability_v3.py and the m11/m13
+# training scripts). Downstream analyses read the archived weights instead.
+mofapy2>=0.7
+h5py>=3.0                # mofapy2 dependency; also reads the archived .hdf5
+
+# --- bulk / single-cell differential expression ---------------------------
+pydeseq2>=0.3            # DESeq2 re-implementation used by the m15/m16 scripts
+
+# --- batch correction ------------------------------------------------------
+harmonypy>=0.0.9         # Harmony integration of the atlas (m2_harmony)
+
+# --- cross-species and annotation -----------------------------------------
+mygene>=3.2              # NCBI Gene ID to symbol mapping (m22, m3c)
+requests>=2.25           # REST queries against NCBI / Ensembl
+
+# --- optimal transport -----------------------------------------------------
+POT>=0.8                 # Waddington-OT backbone (m5_waddington_ot)
+
+# --- optional: only for the analyses named below --------------------------
+xgboost>=1.5             # donor classifier (m20_shap_donor_classifier, m20b)
+shap>=0.40               # SHAP values for the same classifier
+networkx>=2.6            # regulon graph utilities (m9_tf_network)
+python-docx>=0.8         # manuscript / supplementary assembly scripts
+
+# --- external command-line tools (NOT installable via pip) ----------------
+#   salmon        https://combine-lab.github.io/salmon/   (quantification)
+#   sratoolkit    https://github.com/ncbi/sra-tools       (fasterq-dump)
+#   pySCENIC      https://github.com/aertslab/pySCENIC    (regulon inference;
+#                 run in its own environment, see m7_grn.py / wsl_pyscenic_full_plot.py)
+# Reference genome: Sus scrofa Sscrofa11.1 (Ensembl release 113).

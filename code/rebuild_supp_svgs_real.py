@@ -119,7 +119,7 @@ im = ax.imshow(corr.values, cmap='RdBu_r', vmin=-1, vmax=1, aspect='auto')
 ax.set_xticks(range(len(corr.columns))); ax.set_yticks(range(len(corr.columns)))
 ax.set_xticklabels(corr.columns, fontsize=6, rotation=90)
 ax.set_yticklabels(corr.columns, fontsize=6)
-ax.set_title('Factor correlation: RNA-only (10) vs Multi-omics (5)')
+ax.set_title('Factor correlation: RNA-only (10) vs multi-omics (superseded model; historical comparison)')
 plt.colorbar(im, ax=ax, shrink=0.7)
 save(fig, 'supp_fig_factor_correlation'); plt.close()
 

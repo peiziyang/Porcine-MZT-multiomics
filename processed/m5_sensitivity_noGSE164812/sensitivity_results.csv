@@ -1,0 +1,104 @@
+analysis,metric,condition,stage,old_value,new_value,delta_new_minus_old,old_n,new_n,status,notes
+layer_a_entropy,mean,in_vivo,E0,0.9910416533591,1.0271256548269112,0.03608400146781121,4.0,4.0,computed,
+layer_a_entropy,std,in_vivo,E0,0.005144013439995255,0.01332172328306031,0.008177709843065055,4.0,4.0,computed,
+layer_a_entropy,count,in_vivo,E0,4.0,4.0,0.0,4.0,4.0,computed,
+layer_a_entropy,mean,in_vivo,E1,0.9908712142343029,1.0197653173249661,0.028894103090663203,6.0,6.0,computed,
+layer_a_entropy,std,in_vivo,E1,0.005977457484307335,0.015075420664291446,0.009097963179984112,6.0,6.0,computed,
+layer_a_entropy,count,in_vivo,E1,6.0,6.0,0.0,6.0,6.0,computed,
+layer_a_entropy,mean,in_vivo,E2,0.9906023406173013,0.9877940727179699,-0.002808267899331418,16.0,16.0,computed,
+layer_a_entropy,std,in_vivo,E2,0.008289319313156447,0.07287536893439943,0.06458604962124298,16.0,16.0,computed,
+layer_a_entropy,count,in_vivo,E2,16.0,16.0,0.0,16.0,16.0,computed,
+layer_a_entropy,mean,in_vivo,E3,0.9885498475513897,0.944795022343496,-0.043754825207893755,96.0,96.0,computed,
+layer_a_entropy,std,in_vivo,E3,0.01754374097122468,0.1231870225132496,0.10564328154202493,96.0,96.0,computed,
+layer_a_entropy,count,in_vivo,E3,96.0,96.0,0.0,96.0,96.0,computed,
+layer_a_entropy,mean,in_vivo,E4,0.9792302143281767,0.8914452520500671,-0.08778496227810961,30.0,30.0,computed,
+layer_a_entropy,std,in_vivo,E4,0.0458753808036943,0.16763422115694687,0.12175884035325257,30.0,30.0,computed,
+layer_a_entropy,count,in_vivo,E4,30.0,30.0,0.0,30.0,30.0,computed,
+layer_a_entropy,mean,in_vivo,E5,0.9550818014711356,0.8384294641981814,-0.11665233727295421,91.0,89.0,computed,
+layer_a_entropy,std,in_vivo,E5,0.0815455248509188,0.26146610512119584,0.17992058027027702,91.0,89.0,computed,
+layer_a_entropy,count,in_vivo,E5,91.0,89.0,-2.0,91.0,89.0,computed,
+layer_a_entropy,mean,in_vivo,E6,0.87681155394912,0.7093660074070459,-0.1674455465420741,105.0,104.0,computed,
+layer_a_entropy,std,in_vivo,E6,0.15377024227872088,0.35022365655184173,0.19645341427312085,105.0,104.0,computed,
+layer_a_entropy,count,in_vivo,E6,105.0,104.0,-1.0,105.0,104.0,computed,
+layer_a_entropy,mean,in_vivo,E7,0.598890775113159,0.22104242240457098,-0.3778483527085881,120.0,120.0,computed,
+layer_a_entropy,std,in_vivo,E7,0.2723616525110517,0.3207861200001279,0.048424467489076195,120.0,120.0,computed,
+layer_a_entropy,count,in_vivo,E7,120.0,120.0,0.0,120.0,120.0,computed,
+layer_a_entropy,mean,in_vivo,E8,-1.000088900581841e-12,-1.000088900581841e-12,0.0,167.0,167.0,computed,
+layer_a_entropy,std,in_vivo,E8,0.0,0.0,0.0,167.0,167.0,computed,
+layer_a_entropy,count,in_vivo,E8,167.0,167.0,0.0,167.0,167.0,computed,
+layer_a_entropy,spearman_rho_stage_vs_entropy,in_vivo,E0-E8,-1.0,-1.0,0.0,9.0,9.0,computed,"stage encoded E0=0,...,E8=8; uses stage mean entropy"
+layer_a_entropy,spearman_p_value,in_vivo,E0-E8,0.0,0.0,0.0,9.0,9.0,computed,
+layer_a_cell_counts,count,all,all_cells,1955,1910.0,-45.0,1955.0,1910.0,computed,"old 1,955-cell file versus available no-GSE atlas"
+layer_a_cell_counts,count,in_vivo,all_stages,1914,1910.0,-4.0,1914.0,1910.0,computed,"the two atlases differ by four in-vivo cells, not only 41 GSE164812 cells"
+layer_a_cell_counts,count,in_vivo,E0-E8,635,632.0,-3.0,635.0,632.0,computed,
+layer_a_e8_kmeans,sorted_cluster_size_rank_1,in_vivo,E8,22,33.0,11.0,167.0,167.0,computed,cluster IDs are arbitrary; sizes sorted ascending
+layer_a_e8_kmeans,sorted_cluster_size_rank_2,in_vivo,E8,71,56.0,-15.0,167.0,167.0,computed,cluster IDs are arbitrary; sizes sorted ascending
+layer_a_e8_kmeans,sorted_cluster_size_rank_3,in_vivo,E8,74,78.0,4.0,167.0,167.0,computed,cluster IDs are arbitrary; sizes sorted ascending
+layer_b_displacement,mean,in_vivo,E2,10.462147044421252,,,16.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,std,in_vivo,E2,1.9158618390887336,,,16.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,count,in_vivo,E2,16,,,16.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,mean,in_vivo,E3,10.330716586048768,,,96.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,std,in_vivo,E3,2.3932740218562043,,,96.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,count,in_vivo,E3,96,,,96.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,mean,in_vivo,E4,6.125447431023862,,,30.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,std,in_vivo,E4,1.5204651229349813,,,30.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,count,in_vivo,E4,30,,,30.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,mean,in_vivo,E5,6.581829851110318,,,91.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,std,in_vivo,E5,0.838292822396874,,,91.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,count,in_vivo,E5,91,,,91.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,mean,in_vivo,pooled_E2-E5,8.334133409241101,,,233.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,std,in_vivo,pooled_E2-E5,2.6346485328243925,,,233.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,count,in_vivo,pooled_E2-E5,233,,,233.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,mean,IVF,E2,13.837099953637184,,,3.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,std,IVF,E2,1.1488543932790773,,,3.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,count,IVF,E2,3,,,3.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,mean,IVF,E3,9.160693182427165,,,6.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,std,IVF,E3,1.167897979391855,,,6.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,count,IVF,E3,6,,,6.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,mean,IVF,E4,9.957793749335005,,,9.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,std,IVF,E4,1.4889296761456812,,,9.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,count,IVF,E4,9,,,9.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,mean,IVF,E5,9.629444720989618,,,3.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,std,IVF,E5,0.738054291730648,,,3.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,count,IVF,E5,3,,,3.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,mean,IVF,pooled_E2-E5,10.237330326783734,,,21.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,std,IVF,pooled_E2-E5,1.9484115653484726,,,21.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,count,IVF,pooled_E2-E5,21,,,21.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,mean,PA,E2,13.284150577488168,,,3.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,std,PA,E2,0.45558635458740276,,,3.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,count,PA,E2,3,,,3.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,mean,PA,E3,10.257856775128298,,,6.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,std,PA,E3,0.174206321963856,,,6.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,count,PA,E3,6,,,6.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,mean,PA,E4,9.40510954416607,,,8.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,std,PA,E4,0.6587790138267356,,,8.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,count,PA,E4,8,,,8.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,mean,PA,E5,8.808149676425186,,,3.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,std,PA,E5,0.4008124143159248,,,3.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,count,PA,E5,3,,,3.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,mean,PA,pooled_E2-E5,10.153245888291922,,,20.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,std,PA,pooled_E2-E5,1.5097046642079668,,,20.0,,new_not_computed_gene_match_below_threshold,
+layer_b_displacement,count,PA,pooled_E2-E5,20,,,20.0,,new_not_computed_gene_match_below_threshold,
+layer_b_pa_minus_ivf,mean_difference,PA-IVF,E2,-0.5529493761490158,,,6.0,,new_not_computed_gene_match_below_threshold,
+layer_b_mannwhitney,u_statistic,PA_vs_IVF,E2,5.0,,,6.0,,new_not_computed_gene_match_below_threshold,"two-sided, asymptotic p-value with tie/continuity correction"
+layer_b_mannwhitney,p_value,PA_vs_IVF,E2,1.0,,,6.0,,new_not_computed_gene_match_below_threshold,"two-sided, asymptotic p-value with tie/continuity correction"
+layer_b_pa_minus_ivf,mean_difference,PA-IVF,E3,1.0971635927011327,,,12.0,,new_not_computed_gene_match_below_threshold,
+layer_b_mannwhitney,u_statistic,PA_vs_IVF,E3,7.0,,,12.0,,new_not_computed_gene_match_below_threshold,"two-sided, asymptotic p-value with tie/continuity correction"
+layer_b_mannwhitney,p_value,PA_vs_IVF,E3,0.09269580255781257,,,12.0,,new_not_computed_gene_match_below_threshold,"two-sided, asymptotic p-value with tie/continuity correction"
+layer_b_pa_minus_ivf,mean_difference,PA-IVF,E4,-0.5526842051689353,,,17.0,,new_not_computed_gene_match_below_threshold,
+layer_b_mannwhitney,u_statistic,PA_vs_IVF,E4,43.0,,,17.0,,new_not_computed_gene_match_below_threshold,"two-sided, asymptotic p-value with tie/continuity correction"
+layer_b_mannwhitney,p_value,PA_vs_IVF,E4,0.5316673617377636,,,17.0,,new_not_computed_gene_match_below_threshold,"two-sided, asymptotic p-value with tie/continuity correction"
+layer_b_pa_minus_ivf,mean_difference,PA-IVF,E5,-0.8212950445644314,,,6.0,,new_not_computed_gene_match_below_threshold,
+layer_b_mannwhitney,u_statistic,PA_vs_IVF,E5,7.0,,,6.0,,new_not_computed_gene_match_below_threshold,"two-sided, asymptotic p-value with tie/continuity correction"
+layer_b_mannwhitney,p_value,PA_vs_IVF,E5,0.38273308888522595,,,6.0,,new_not_computed_gene_match_below_threshold,"two-sided, asymptotic p-value with tie/continuity correction"
+layer_b_pa_minus_ivf,mean_difference,PA-IVF,pooled_E2-E5,-0.08408443849181246,,,41.0,,new_not_computed_gene_match_below_threshold,
+layer_b_mannwhitney,u_statistic,PA_vs_IVF,pooled_E2-E5,207.0,,,41.0,,new_not_computed_gene_match_below_threshold,"two-sided, asymptotic p-value with tie/continuity correction"
+layer_b_mannwhitney,p_value,PA_vs_IVF,pooled_E2-E5,0.9480107273361829,,,41.0,,new_not_computed_gene_match_below_threshold,"two-sided, asymptotic p-value with tie/continuity correction"
+layer_b_gene_match,m7_gene_count,,,12548,,,,,diagnostic,exact GeneName-to-m7-column symbol matching
+layer_b_gene_match,m7_unique_gene_count,,,12548,,,,,diagnostic,exact GeneName-to-m7-column symbol matching
+layer_b_gene_match,gse_gene_count,,,15351,,,,,diagnostic,exact GeneName-to-m7-column symbol matching
+layer_b_gene_match,gse_unique_gene_count,,,15183,,,,,diagnostic,exact GeneName-to-m7-column symbol matching
+layer_b_gene_match,common_gene_count,,,8767,,,,,diagnostic,exact GeneName-to-m7-column symbol matching
+layer_b_gene_match,gene_match_rate_m7,,,0.6986770800127511,,,,,diagnostic,exact GeneName-to-m7-column symbol matching
+layer_b_gene_match,gene_match_threshold,,,0.8,,,,,diagnostic,exact GeneName-to-m7-column symbol matching
+layer_b_gene_match,layer_b_feasible,,,False,,,,,diagnostic,exact GeneName-to-m7-column symbol matching

@@ -1,0 +1,6 @@
+comparison,obs_diff,perm_p,n_ivf,n_pa
+"IVF vs PA (embryos, E2+E3)",-0.27210710827605844,0.8116883116883117,6,6
+"IVF vs PA (embryos, E2)",0.5529493761490158,0.7,3,3
+"IVF vs PA (embryos, E3)",-1.0971635927011327,0.2,3,3
+"IVF vs in_vivo (embryos vs donors, E2+E3)",0.31239869520611663,0.837016298370163,6,4
+"PA vs in_vivo (embryos vs donors, E2+E3)",0.5845058034821751,0.5874412558744125,6,4

@@ -1,0 +1,20 @@
+{
+  "test": "Mann-Whitney U, F1 v3 genes (n=43, Table_S1_cpg_stats_v3.csv) vs genome-wide background (per_gene_cpg_stats.csv, n=34151)",
+  "n_f1": 43,
+  "n_genome": 34151,
+  "f1_median": 85.27272727272727,
+  "f1_q1": 24.920454545454547,
+  "f1_q3": 121.64772727272728,
+  "genome_median": 31.522727272727277,
+  "genome_q1": 10.590909090909092,
+  "genome_q3": 84.1590909090909,
+  "U_two_sided": 932520.0,
+  "P_two_sided": 0.0021763658031293846,
+  "P_one_sided_greater": 0.0010881829015646923,
+  "manuscript_value_0.0022_matches": true,
+  "script": "scripts/cpg_genomewide_mwu_v3.py",
+  "inputs": [
+    "data/processed/m4_mofa/Table_S1_cpg_stats_v3.csv",
+    "data/processed/m4_mofa/per_gene_cpg_stats.csv"
+  ]
+}
