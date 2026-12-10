@@ -55,8 +55,20 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
-BASE = "E:/Workbuddy/2026-07-27-11-58-27/data/processed"
-OUT = f"{BASE}/m4_mofa"
+# Paths: by default this resolves to the archive layout
+#   <root>/code/m26_projection_expr_matched_null.py
+#   <root>/processed/m4_mofa/...            (weights, output)
+#   <root>/processed/m26_atlas_expr_E0E10_weighted.csv  (829 E0-E10 cells x 2,552 weighted genes)
+# Override with M26_BASE=/path/to/processed if your layout differs. The full atlas
+# matrix m7_expr_cellsxgenes.csv also works if present; the trimmed submatrix is
+# shipped instead because the full matrix is 238 MB and only these 2,552 genes and
+# 829 cells are ever touched.
+BASE = os.environ.get("M26_BASE") or os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "processed")
+OUT = os.path.join(BASE, "m4_mofa")
+_EXPR_TRIMMED = os.path.join(BASE, "m26_atlas_expr_E0E10_weighted.csv")
+_EXPR_FULL = os.path.join(BASE, "m7_expr_cellsxgenes.csv")
+EXPR = _EXPR_TRIMMED if os.path.exists(_EXPR_TRIMMED) else _EXPR_FULL
 NPERM = int(os.environ.get("M26_NPERM", "10000"))
 DRY = os.environ.get("M26_DRY") == "1"
 SEED = 42
@@ -86,10 +98,10 @@ def rank_rho(M):
 def main():
     rng = np.random.default_rng(SEED)
 
-    expr = pd.read_csv(f"{BASE}/m7_expr_cellsxgenes.csv", index_col=0)
-    meta = pd.read_csv(f"{BASE}/m2_metadata.csv")
-    w_rna = pd.read_csv(f"{OUT}/mofa_multiomics_weights_RNA_v3.csv", index_col=0)
-    w_meth = pd.read_csv(f"{OUT}/mofa_multiomics_weights_METH_v3.csv", index_col=0)
+    expr = pd.read_csv(EXPR, index_col=0)
+    meta = pd.read_csv(os.path.join(BASE, "m2_metadata.csv"))
+    w_rna = pd.read_csv(os.path.join(OUT, "mofa_multiomics_weights_RNA_v3.csv"), index_col=0)
+    w_meth = pd.read_csv(os.path.join(OUT, "mofa_multiomics_weights_METH_v3.csv"), index_col=0)
 
     stage_of = meta.set_index("cell")["stage"].to_dict()
     common = sorted(set(w_rna.index) & set(w_meth.index) & set(expr.columns))
@@ -185,7 +197,7 @@ def main():
               f"P={emp(rho_u):.4f}", flush=True)
 
     df = pd.DataFrame(rows)
-    out_csv = f"{OUT}/m26_projection_expr_matched_null_v3.csv"
+    out_csv = os.path.join(OUT, "m26_projection_expr_matched_null_v3.csv")
     if DRY:
         print(f"\n[DRY] would write {out_csv}")
     else:

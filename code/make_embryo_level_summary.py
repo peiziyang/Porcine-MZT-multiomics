@@ -28,9 +28,21 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TEST = os.path.join(HERE, 'geneset_test_embryo_pseudobulk_nbglm_v3.csv')
-CI = os.path.join(HERE, 'bootstrap_ci_summary_nbglm_v3.csv')
-OUT = os.path.join(HERE, 'embryo_level_summary_v3.csv')
+# The two upstream tables live next to this script in the original working
+# layout, but the script ships in code/ inside the archive. Accept either, so
+# the archived copy runs without editing, and point the output at whichever
+# directory actually holds the inputs.
+_CANDIDATES = [
+    HERE,
+    os.path.join(os.path.dirname(HERE), 'processed', 'm4_mofa', 'geneset_test',
+                 'embryo_pseudobulk_deseq2_v3'),
+]
+DATA = next((d for d in _CANDIDATES
+             if os.path.exists(os.path.join(d, 'geneset_test_embryo_pseudobulk_nbglm_v3.csv'))),
+            HERE)
+TEST = os.path.join(DATA, 'geneset_test_embryo_pseudobulk_nbglm_v3.csv')
+CI = os.path.join(DATA, 'bootstrap_ci_summary_nbglm_v3.csv')
+OUT = os.path.join(DATA, 'embryo_level_summary_v3.csv')
 
 COLUMNS = ['gene_set', 'mapped_n', 'mean_log2fc', 'ci_low', 'ci_high',
            'empirical_p', 'bh_adj_p', 'p_is_floor', 'n_valid_perm', 'n_perm',

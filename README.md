@@ -53,8 +53,11 @@ comparison. All v3 results use files suffixed `_v3` (e.g.
   atlas projections (the 44 leading weights of each factor are reassigned to
   expression-matched surrogate genes with all other weights held fixed,
   10,000 permutations, seed 42) and a traceable embryo-level summary table that
-  makes the Benjamini–Hochberg column reproducible. No existing file changed.
-  See `ADDENDUM_v3.3.md`.
+  makes the Benjamini–Hochberg column reproducible. Ships the trimmed input
+  submatrix `processed/m26_atlas_expr_E0E10_weighted.csv` (829 E0–E10 cells ×
+  2,552 weighted genes) and resolves script paths relative to the archive, so
+  both new scripts run unedited after extraction. No existing result file
+  changed. See `ADDENDUM_v3.3.md`.
 
 ## Data availability
 
