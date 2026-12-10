@@ -147,11 +147,38 @@ Usage section now separates the scripts that run on archived data alone from
 those that additionally need raw or external input, with the required files
 named per script.
 
+### Fixed: `significant` in `m3_ivf_vs_pa_results.csv` was a string, not a flag
+
+`processed/m3_ivf_vs_pa_results.csv` labels each gene with one of three strings
+in its `significant` column — `NS`, `Up (PA>IVF)`, `Down (PA<IVF)`. The column
+name reads like a boolean, and because `"NS"` is a non-empty string the two
+obvious ways of treating it as one both fail silently and in opposite
+directions: `df['significant'] == True` is `False` on all 6,860 rows, while
+`df['significant'].astype(bool)` is `True` on all 6,860 rows. Five scripts in
+`code/` tested it as a boolean. One of them is `verify_numbers.py`, whose output
+therefore reported `significant: 0` against a table that in fact contains 119
+significant genes; a reader who trusted that line would have concluded the
+IVF-versus-PA comparison had recovered nothing.
+
+The regenerated table adds two columns — `is_significant` (boolean) and
+`direction` (`Up` / `Down` / `NS`) — and leaves the original ten columns
+unchanged to the last digit, so no figure and no number reported in the
+manuscript is affected. The five readers (`verify_numbers.py`,
+`verify_fig2d_fig8.py`, `build_all_7figures_final.py`, `fix_7figures_round2.py`
+and `m3_ivf_vs_pa.py`) now test `significant != 'NS'`. The volcano panel in
+Fig 7D does not change: the faulty `ns` selector painted all 6,860 genes grey
+and then overpainted the same 15 up and 104 down genes, so the rendered colours
+are identical. The column semantics are also stated in the README, because the
+same trap will be waiting for anyone who loads the table.
+
 ## Unchanged
 
-Every **result** file is carried over byte-identically, including the corrected
-F1 stability tables, the archived factor weights of all eleven fitted models,
-the MOFA+ input matrices, and the output of every figure-generating script. The
-changes above touch only how paths are resolved and how dependencies are
-documented. No analysis conclusion changed and no previously published number
-was revised.
+Every **result** file other than `m3_ivf_vs_pa_results.csv` is carried over
+byte-identically, including the corrected F1 stability tables, the archived
+factor weights of all eleven fitted models, the MOFA+ input matrices, and the
+output of every figure-generating script; that one table keeps all ten of its
+original columns unchanged and gains the two described above. The changes
+therefore touch only how paths are resolved, how one column is labelled, and how
+dependencies are documented. No analysis conclusion changed and no previously
+published number was revised — the counts are 6,860 genes tested, 6,741 NS, 104
+down, 15 up and 198 at `padj < 0.05`, before and after.

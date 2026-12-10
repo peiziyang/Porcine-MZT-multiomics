@@ -100,6 +100,15 @@ results_df['significant'] = 'NS'
 results_df.loc[(results_df['padj'] < 0.05) & (results_df['log2FC_PA_vs_IVF'] > 1), 'significant'] = 'Up (PA>IVF)'
 results_df.loc[(results_df['padj'] < 0.05) & (results_df['log2FC_PA_vs_IVF'] < -1), 'significant'] = 'Down (PA<IVF)'
 
+# NOTE: `significant` is a three-level *string* column, not a boolean flag.
+# Tests written as `df['significant'] == True` evaluate to False on every row
+# and `.astype(bool)` evaluates to True on every row, because "NS" is a non-empty
+# string. `is_significant` and `direction` are therefore exported alongside it so
+# that the significance state has an unambiguous representation.
+results_df['is_significant'] = results_df['significant'] != 'NS'
+results_df['direction'] = results_df['significant'].map(
+    {'NS': 'NS', 'Up (PA>IVF)': 'Up', 'Down (PA<IVF)': 'Down'})
+
 n_up = (results_df['significant'] == 'Up (PA>IVF)').sum()
 n_down = (results_df['significant'] == 'Down (PA<IVF)').sum()
 n_sig = ((results_df['padj'] < 0.05) & (results_df['log2FC_PA_vs_IVF'].abs() > 0.5)).sum()

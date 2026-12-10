@@ -115,10 +115,10 @@ and stability metrics (`m25c_v3_lofo_bootstrap.py`), the genome-wide
 promoter-CpG test (`cpg_genomewide_mwu_v3.py`), the stage-matched displacement
 and OT sensitivity (`m5b_stage_matched_displacement.py`,
 `m5_wot_sensitivity_no_gse164812.py`), cross-species orthology
-(`m22_ortholog_crossspecies_v3.py`) and the stage-matched displacement and OT
-sensitivity (`m5b_stage_matched_displacement.py`,
-`m5_wot_sensitivity_no_gse164812.py`). Paths resolve relative to the archive, so
-these run after extraction without editing, provided the Python dependencies in
+(`m22_ortholog_crossspecies_v3.py`), and the two consistency checks that
+re-derive the headline counts from the stored tables (`verify_numbers.py`,
+`verify_fig2d_fig8.py`). Paths resolve relative to the archive, so these run
+after extraction without editing, provided the Python dependencies in
 `requirements.txt` are installed.
 
 **Tier 2 — additionally needs raw or external data.** These read files that are
@@ -126,6 +126,7 @@ not redistributed here and must be obtained first:
 
 | Script | Extra input |
 | --- | --- |
+| `m3_ivf_vs_pa.py` | GSE164812 gene-level FPKM matrix — place at `data/raw/GSE164812/GSE164812_gene_FPKM_matrix.txt.gz`; regenerates `processed/m3_ivf_vs_pa_results.csv` (6,860 genes) |
 | `m16c_embryo_pseudobulk_deseq2_v3.py` | salmon quantification (`salmon_out/`), Sscrofa11.1 GTF, GSE164812 FPKM matrix |
 | `m16d_nbglm_embryo_sensitivity_v3.py` | same as above |
 | `m16_factor_go_enrichment_v3.py` | NCBI `gene2go.gz` (1.3 GB, all species) — place under `data/external/` |
@@ -143,6 +144,18 @@ The v3 scripts that ship with a `_arch_base()` resolver at the top return the
 original hard-coded path whenever it exists and otherwise map it onto the
 extracted archive, so they behave identically on the original working tree and
 on a fresh extraction.
+
+### Column semantics in `processed/m3_ivf_vs_pa_results.csv`
+
+The `significant` column holds one of three **strings** — `NS`,
+`Up (PA>IVF)`, `Down (PA<IVF)` — and is *not* a boolean flag. Because `"NS"` is
+a non-empty string, `df['significant'] == True` evaluates to `False` on every
+row while `df['significant'].astype(bool)` evaluates to `True` on every row;
+either reading silently misreports the result. Use the boolean `is_significant`
+column, the short `direction` column (`Up` / `Down` / `NS`), or test
+`significant != 'NS'`. The table contains 6,741 NS, 104 down and 15 up genes out
+of 6,860 tested; 198 genes reach `padj < 0.05`, of which 119 also exceed
+|log2FC| > 1.
 
 ## Scripts (`code/`)
 

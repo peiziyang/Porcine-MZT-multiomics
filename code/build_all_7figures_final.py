@@ -844,12 +844,16 @@ ax.legend(fontsize=6); ax.tick_params(labelsize=7)
 # ── D: Volcano plot ──
 ax = axes7[3]; panel_label(ax, 'D')
 # Use m3_de for volcano
-sig_up = m3_de[(m3_de['significant'] == True) | (m3_de['padj'] < 0.05)]
-sig_dn = m3_de[m3_de['log2FC_PA_vs_IVF'] < 0]
-ns = m3_de[(m3_de['padj'] >= 0.05) | (m3_de['significant'] != True)]
+# `significant` is a three-level string ('NS' / 'Up (PA>IVF)' / 'Down (PA<IVF)'),
+# not a boolean, so it must be tested as `!= 'NS'`; `== True` is False on every
+# row and would turn `ns` into "all 6,860 genes".
+SIG_D = m3_de['significant'] != 'NS'
+sig_up = m3_de[SIG_D & (m3_de['log2FC_PA_vs_IVF'] > 0)]
+sig_dn = m3_de[SIG_D & (m3_de['log2FC_PA_vs_IVF'] < 0)]
+ns = m3_de[~SIG_D]
 ax.scatter(ns['log2FC_PA_vs_IVF'].values, -np.log10(ns['pvalue'].clip(1e-300)),
           c='gray', alpha=0.2, s=2, rasterized=True, label='NS')
-sig_data = m3_de[(m3_de['padj'] < 0.05) | (m3_de['significant'] == True)]
+sig_data = m3_de[SIG_D]
 if len(sig_data) > 0:
     up_s = sig_data[sig_data['log2FC_PA_vs_IVF'] > 1]
     dn_s = sig_data[sig_data['log2FC_PA_vs_IVF'] < -1]

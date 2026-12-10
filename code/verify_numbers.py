@@ -1,19 +1,47 @@
 #!/usr/bin/env python
+
+
+# --- archive portability ---------------------------------------------------
+# The scripts were written against the author's local working tree. Every
+# hard-coded root passes through _arch_base(), which returns the original path
+# whenever it exists (so behaviour on the author's machine is unchanged) and
+# otherwise maps it onto the extracted archive.
+def _arch_base(p):
+    import os as _o
+    p = str(p)
+    if _o.path.exists(p):
+        return p
+    _archive = _o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))
+    _marker = "2026-07-27-11-58-27"
+    if _marker in p:
+        rel = p.split(_marker, 1)[1].lstrip("/\\").replace("\\", "/")
+        # the archive stores processed/ at the repository root, not under data/
+        if rel == "data" or rel.startswith("data/"):
+            rel = rel[4:].lstrip("/")
+        return _o.path.join(_archive, rel) if rel else _archive
+    return p
+# ---------------------------------------------------------------------------
 import os, pandas as pd
-BASE = "E:/Workbuddy/2026-07-27-11-58-27/data/processed"
+BASE = _arch_base("E:/Workbuddy/2026-07-27-11-58-27/data/processed")
 P = lambda *x: os.path.join(BASE, *x)
 
 print("=== Fig2D: IVF vs PA (GSE164812 FPKM Wilcoxon) ===")
 d = pd.read_csv(P("m3_ivf_vs_pa_results.csv"))
-sig = d[d['significant'] == True] if 'significant' in d.columns else d[d['padj'] < 0.05]
+# `significant` holds the strings 'NS' / 'Up (PA>IVF)' / 'Down (PA<IVF)'.
+# Testing it with `== True` returns False on every row (and `.astype(bool)`
+# returns True on every row), so the significance state is read from the boolean
+# `is_significant` column when it is present and otherwise as `!= 'NS'`.
+SIG = (d['is_significant'].astype(bool) if 'is_significant' in d.columns
+       else d['significant'] != 'NS')
+sig = d[SIG]
 print("  total rows:", len(d))
-print("  significant (True):", int((d['significant']==True).sum()))
+print("  significant:", int(SIG.sum()))
 print("  padj<0.05:", int((d['padj']<0.05).sum()))
 # PA-down = log2FC_PA_vs_IVF < 0
-print("  PA-down (log2FC<0 & sig):", int(((d['log2FC_PA_vs_IVF']<0)&(d['significant']==True)).sum()))
-print("  PA-up   (log2FC>0 & sig):", int(((d['log2FC_PA_vs_IVF']>0)&(d['significant']==True)).sum()))
+print("  PA-down (log2FC<0 & sig):", int(((d['log2FC_PA_vs_IVF']<0)&SIG).sum()))
+print("  PA-up   (log2FC>0 & sig):", int(((d['log2FC_PA_vs_IVF']>0)&SIG).sum()))
 # with |log2FC|>0.5
-m = (d['significant']==True)&(d['log2FC_PA_vs_IVF'].abs()>0.5)
+m = SIG & (d['log2FC_PA_vs_IVF'].abs()>0.5)
 print("  |log2FC|>0.5 & sig:", int(m.sum()), " down:", int((m&(d['log2FC_PA_vs_IVF']<0)).sum()), " up:", int((m&(d['log2FC_PA_vs_IVF']>0)).sum()))
 
 print("\n=== Fig3: Early vs Late pseudobulk DESeq2 (GSE168106) ===")
