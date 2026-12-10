@@ -1,0 +1,5 @@
+factor,view,n_q05,n_raw_p005,n_raw_p001,best_term,best_p,best_q
+F1,METH,0,4,1,GO:0014704 intercalated disc,0.00027938033874015244,0.056864099648212894
+F2,RNA,0,3,2,GO:1990246 uniplex complex,0.0008683769836165779,0.056864099648212894
+F4,RNA,0,8,2,GO:0042985 negative regulation of amyloid precursor protein biosynthetic process,0.0008683769836165779,0.056864099648212894
+F6,METH,0,2,0,GO:0005763 mitochondrial small ribosomal subunit,0.0017176372173273381,0.056864099648212894

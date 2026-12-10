@@ -1,0 +1,22 @@
+{
+ "n_embryos": 42,
+ "design": {
+  "IVF_1C": 3,
+  "IVF_2C": 6,
+  "IVF_4C": 9,
+  "IVF_8C": 3,
+  "PA_1C": 3,
+  "PA_2C": 6,
+  "PA_4C": 9,
+  "PA_8C": 3
+ },
+ "ensemble113_missing_classic_ZGA": [],
+ "t2t_missing": [],
+ "inputs": {
+  "ensembl_expr": "E:\\Workbuddy\\小布ZA 分析\\research\\pig_zga_causal\\data\\GSE164812\\_ready_expr.tsv",
+  "meta": "E:\\Workbuddy\\小布ZA 分析\\research\\pig_zga_causal\\data\\GSE164812\\_ready_meta.tsv",
+  "t2t_counts": "E:\\Workbuddy\\2026-08-24-13-07-47\\t2t_results\\ZGA_gene_matrix.tsv"
+ },
+ "test": "two-sided Mann-Whitney U per gene x stage, IVF vs PA; BH-FDR over all tests",
+ "n_tests": 100
+}

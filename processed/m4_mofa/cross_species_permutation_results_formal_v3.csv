@@ -1,0 +1,5 @@
+comparison,rho,nominal_p,expr_matched_perm_p,n_genes,mapping
+F1_pig-human,0.16174089068825911,0.3252605037790653,0.7944,39,NCBI formal ortholog
+F1_pig-mouse,0.07983193277310925,0.6484845413605438,0.8279,35,NCBI formal ortholog
+genome_wide_pig-human,0.28846466010011945,8.28027765387113e-45,,2273,NCBI formal ortholog
+genome_wide_pig-mouse,0.20569627378857858,4.970514264786187e-22,,2156,NCBI formal ortholog

@@ -16,3 +16,7 @@ data/raw/
 # OS
 .DS_Store
 Thumbs.db
+
+# Release archives are distributed via Zenodo, not tracked here
+_v3_release/
+*.zip

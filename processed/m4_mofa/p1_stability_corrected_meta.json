@@ -1,0 +1,290 @@
+{
+  "core5": [
+    "DNMT1",
+    "ZP3",
+    "ZP4",
+    "GDF9",
+    "RARRES1"
+  ],
+  "reference_weights": "mofa_multiomics_weights_{METH,RNA}_v3.csv（行序已 assert 与 npz genes 一致）",
+  "alignment": "匈牙利匹配（|corr|）把模型列映射到参考 7 因子，取 F1 对应列；不使用固定 index",
+  "comparison_with_v2": {
+    "factor_number": [
+      {
+        "n_factors": 3,
+        "v2_core5": 5,
+        "METH_core5": 0,
+        "RNA_core5": 0,
+        "v2_vs_METH_top10": 0,
+        "v2_vs_RNA_top10": 0
+      },
+      {
+        "n_factors": 5,
+        "v2_core5": 5,
+        "METH_core5": 1,
+        "RNA_core5": 0,
+        "v2_vs_METH_top10": 1,
+        "v2_vs_RNA_top10": 0
+      },
+      {
+        "n_factors": 7,
+        "v2_core5": 5,
+        "METH_core5": 1,
+        "RNA_core5": 0,
+        "v2_vs_METH_top10": 1,
+        "v2_vs_RNA_top10": 0
+      },
+      {
+        "n_factors": 9,
+        "v2_core5": 5,
+        "METH_core5": 0,
+        "RNA_core5": 0,
+        "v2_vs_METH_top10": 0,
+        "v2_vs_RNA_top10": 0
+      }
+    ],
+    "lofo": [
+      {
+        "excluded_stage": "AF1",
+        "v2_core5": 5,
+        "METH_core5": 1,
+        "RNA_core5": 0,
+        "v2_vs_METH_top10": 1,
+        "v2_vs_RNA_top10": 0
+      },
+      {
+        "excluded_stage": "AF2",
+        "v2_core5": 2,
+        "METH_core5": 0,
+        "RNA_core5": 0,
+        "v2_vs_METH_top10": 0,
+        "v2_vs_RNA_top10": 0
+      },
+      {
+        "excluded_stage": "AF3",
+        "v2_core5": 3,
+        "METH_core5": 0,
+        "RNA_core5": 0,
+        "v2_vs_METH_top10": 0,
+        "v2_vs_RNA_top10": 0
+      },
+      {
+        "excluded_stage": "AF4",
+        "v2_core5": 5,
+        "METH_core5": 0,
+        "RNA_core5": 0,
+        "v2_vs_METH_top10": 0,
+        "v2_vs_RNA_top10": 0
+      },
+      {
+        "excluded_stage": "AF5",
+        "v2_core5": 5,
+        "METH_core5": 0,
+        "RNA_core5": 0,
+        "v2_vs_METH_top10": 0,
+        "v2_vs_RNA_top10": 0
+      }
+    ]
+  },
+  "detail": {
+    "3f_METH": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.8226193160297225,
+      "core5_ranks": {
+        "DNMT1": 1203,
+        "ZP3": 465,
+        "ZP4": 2182,
+        "GDF9": 2296,
+        "RARRES1": 2453
+      }
+    },
+    "3f_RNA": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.8105546436382113,
+      "core5_ranks": {
+        "DNMT1": 2198,
+        "ZP3": 516,
+        "ZP4": 414,
+        "GDF9": 707,
+        "RARRES1": 76
+      }
+    },
+    "5f_METH": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.9998478677560451,
+      "core5_ranks": {
+        "DNMT1": 1239,
+        "ZP3": 9,
+        "ZP4": 1672,
+        "GDF9": 2047,
+        "RARRES1": 2402
+      }
+    },
+    "5f_RNA": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.9877738985374545,
+      "core5_ranks": {
+        "DNMT1": 1135,
+        "ZP3": 963,
+        "ZP4": 1060,
+        "GDF9": 1560,
+        "RARRES1": 516
+      }
+    },
+    "7f_METH": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.9999949194109423,
+      "core5_ranks": {
+        "DNMT1": 1239,
+        "ZP3": 8,
+        "ZP4": 1670,
+        "GDF9": 2046,
+        "RARRES1": 2397
+      }
+    },
+    "7f_RNA": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.9991777500486997,
+      "core5_ranks": {
+        "DNMT1": 715,
+        "ZP3": 846,
+        "ZP4": 889,
+        "GDF9": 1175,
+        "RARRES1": 438
+      }
+    },
+    "9f_METH": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.9993177735106589,
+      "core5_ranks": {
+        "DNMT1": 1338,
+        "ZP3": 12,
+        "ZP4": 1712,
+        "GDF9": 2030,
+        "RARRES1": 2412
+      }
+    },
+    "9f_RNA": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.9970484993696478,
+      "core5_ranks": {
+        "DNMT1": 831,
+        "ZP3": 899,
+        "ZP4": 950,
+        "GDF9": 1182,
+        "RARRES1": 485
+      }
+    },
+    "LO_AF1_METH": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.9990774096654015,
+      "core5_ranks": {
+        "DNMT1": 1226,
+        "ZP3": 9,
+        "ZP4": 1740,
+        "GDF9": 2071,
+        "RARRES1": 2360
+      }
+    },
+    "LO_AF1_RNA": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.9953161560893404,
+      "core5_ranks": {
+        "DNMT1": 690,
+        "ZP3": 769,
+        "ZP4": 803,
+        "GDF9": 1136,
+        "RARRES1": 381
+      }
+    },
+    "LO_AF2_METH": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.977904364329568,
+      "core5_ranks": {
+        "DNMT1": 1177,
+        "ZP3": 19,
+        "ZP4": 1814,
+        "GDF9": 2121,
+        "RARRES1": 2409
+      }
+    },
+    "LO_AF2_RNA": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.897178259517469,
+      "core5_ranks": {
+        "DNMT1": 411,
+        "ZP3": 1105,
+        "ZP4": 1234,
+        "GDF9": 1443,
+        "RARRES1": 244
+      }
+    },
+    "LO_AF3_METH": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.9894033503336852,
+      "core5_ranks": {
+        "DNMT1": 1260,
+        "ZP3": 16,
+        "ZP4": 1854,
+        "GDF9": 2107,
+        "RARRES1": 2418
+      }
+    },
+    "LO_AF3_RNA": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.9011562885580353,
+      "core5_ranks": {
+        "DNMT1": 954,
+        "ZP3": 951,
+        "ZP4": 1025,
+        "GDF9": 1478,
+        "RARRES1": 551
+      }
+    },
+    "LO_AF4_METH": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.9335295602140405,
+      "core5_ranks": {
+        "DNMT1": 1696,
+        "ZP3": 142,
+        "ZP4": 2265,
+        "GDF9": 2060,
+        "RARRES1": 2426
+      }
+    },
+    "LO_AF4_RNA": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.88803039159346,
+      "core5_ranks": {
+        "DNMT1": 2195,
+        "ZP3": 1499,
+        "ZP4": 1610,
+        "GDF9": 1296,
+        "RARRES1": 840
+      }
+    },
+    "LO_AF5_METH": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.5457980633601575,
+      "core5_ranks": {
+        "DNMT1": 603,
+        "ZP3": 81,
+        "ZP4": 100,
+        "GDF9": 747,
+        "RARRES1": 2145
+      }
+    },
+    "LO_AF5_RNA": {
+      "F1_model_column_1based": 1,
+      "F1_match_r": 0.4716698730391726,
+      "core5_ranks": {
+        "DNMT1": 930,
+        "ZP3": 331,
+        "ZP4": 749,
+        "GDF9": 373,
+        "RARRES1": 1127
+      }
+    }
+  },
+  "interpretation": "v2 表（Table S5 i/ii 来源）的 core5=5/5 来自 v2 模型的 METH-F1；v3 模型的 METH-F1 只剩 ZP3（core5=1/5），与正文 p22/p70 所述『only ZP3 of this set remains in the F1 top 44』一致。RNA view 的 core5 低值是 F1 的 RNA 权重近零（0.0022% 方差）所致，不构成生物学结论。"
+}

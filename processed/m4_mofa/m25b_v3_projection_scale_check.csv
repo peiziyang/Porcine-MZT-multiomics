@@ -1,0 +1,15 @@
+projection,factor,proj_score_sd,scale_flag
+rna,F1,0.0041,LOW
+rna,F2,773.13,ok
+rna,F3,0.0511,ok
+rna,F4,294.4723,ok
+rna,F5,43.4482,ok
+rna,F6,0.0159,LOW
+rna,F7,0.0191,LOW
+meth,F1,567.6162,ok
+meth,F2,5.5502,ok
+meth,F3,28.5294,ok
+meth,F4,0.0101,LOW
+meth,F5,5.1812,ok
+meth,F6,41.2582,ok
+meth,F7,80.129,ok

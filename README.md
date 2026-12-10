@@ -2,7 +2,7 @@
 
 Analysis code and processed data accompanying the manuscript:
 
-> Liu S, Liu Z, Pei Y. *Multi-omics profiling identifies candidate maternal-associated modules in porcine preimplantation embryos.* BMC Genomics (submitted).
+> Liu S, Liu Z, Pei Y. *Multi-omics profiling identifies candidate maternal-associated modules in porcine preimplantation embryos.* Theriogenology (revision under review, manuscript THERIO-D-26-01264).
 
 ## Overview
 
@@ -13,6 +13,43 @@ with multi-omics factor analysis (MOFA+), projected the inferred modules onto a
 single-cell developmental atlas, and cross-compared them with an independent
 parthenogenetic (PA) / *in vitro* fertilization (IVF) bulk RNA-seq cohort.
 
+## Version 3.2 (v3 reanalysis)
+
+This release (v3.2) accompanies the revised manuscript and reflects the **v3
+variance decomposition** of the MOFA+ model. Under v3, factor semantics are:
+
+| Factor | v3 view | Share | Note |
+| --- | --- | --- | --- |
+| F1 | methylation | 57.8% | leading methylation factor; RNA share 0.002% |
+| F2 | RNA | 38.8% | leading RNA factor |
+| F4 | RNA | 11.1% | stage-increasing program reduced in PA embryos |
+| F6 | methylation | — | secondary methylation factor |
+
+Files following the v2 factor semantics are retained under their `_v2` names as
+**historical comparison only** and are superseded; the earlier five-gene set
+(DNMT1, ZP3, ZP4, GDF9, RARRES1) is retained only as a post hoc historical
+comparison. All v3 results use files suffixed `_v3` (e.g.
+`processed/m4_mofa/mofa_multiomics_factors_v3.csv`,
+`processed/m4_mofa/geneset_test/gene_set_permutation_results_v3.csv`,
+`processed/m4_mofa/geneset_test/embryo_pseudobulk_deseq2_v3/bootstrap_ci_summary_nbglm_v3.csv`,
+`processed/zga_tf_ivf_pa_v3/zga_tf_ivf_pa_all_tests_v3.csv`).
+
+**Version history:**
+- **v1.0** (2026-08-24) — initial archive.
+- **v2.0** (2026-09-20) — original submission analysis.
+- **v3.0** (2026-12-04) — v3 variance decomposition, embryo-level NB-GLM,
+  formal-orthology cross-species permutation, single-ZGA-TF comparison, atlas
+  revised to 1,910 cells with GSE164812 removed to keep SRP301735 independent.
+- **v3.1** (2026-12-07) — added the MOFA+ input matrices, the genome-wide
+  promoter-CpG Mann–Whitney test, and the stage-matched displacement and
+  Waddington-OT sensitivity outputs.
+- **v3.2** (2026-12-10, **current**) — corrects the F1 stability tables so each
+  row states which MOFA view (methylation or RNA) its weights came from, and
+  adds the archived factor weights of all eleven fitted models
+  (`stability_all_factors_v3.npz`) so derived metrics can be recomputed without
+  retraining. No analysis conclusion changed; all other files are byte-identical
+  to v3.1. See `ADDENDUM_v3.2.md`.
+
 ## Data availability
 
 All **raw** data are publicly available and were downloaded from the following
@@ -22,7 +59,7 @@ repositories (no new sequencing was generated in this study):
 | --- | --- | --- |
 | Matched scRNA + methylation, 32 porcine GV oocytes (5 donors) | GEO | **GSE235729** |
 | Independent PA/IVF bulk RNA-seq cohort (42 samples) | SRA | **SRP301735** |
-| 1,955-cell porcine preimplantation developmental atlas | GEO | *see manuscript Methods* |
+| 1,910-cell porcine preimplantation developmental atlas (GSE164812 removed under v3) | GEO | *see manuscript Methods* |
 
 Download the raw files and place them under `data/raw/` before running the
 pipeline. Sequence read alignment/quantification was performed with **salmon**
@@ -62,7 +99,8 @@ pip install -r requirements.txt
 
 ## Scripts (`code/`)
 
-The `code/` directory contains the full analysis pipeline (145 scripts),
+The `code/` directory contains the full analysis pipeline (145 v1/v2 scripts
+plus the v3 reanalysis scripts listed below),
 organized by analysis module. The main modules are:
 
 | Module | Purpose |
@@ -82,6 +120,16 @@ organized by analysis module. The main modules are:
 | `regenerate_*.py` | Final publication-figure regeneration |
 | `*.sh` | SRA→fastq→salmon batch quantification (WSL2) |
 
+> **v3 scripts:** `m11_cgmap_to_mofa_v3.py`, `m13b_mofa_v3_fixed.py`,
+> `m16_factor_go_enrichment_v3.py`, `m16c_embryo_pseudobulk_deseq2_v3.py`,
+> `m16d_nbglm_embryo_sensitivity_v3.py`, `m19_silico_perturbation_v3.py`,
+> `m22_ortholog_crossspecies_v3.py`, `m24_p1_stability_v3.py`,
+> `m25_v3_factor_dynamics.py`, `m25b_v3_factor_dynamics_pseudobulk.py`,
+> `m25c_v3_lofo_bootstrap.py`, `verify_table2_geneset_perm_v3.py`,
+> `donor_aware_analysis_v3.py`, `cpg_v3_recompute.py`, `regen_tables_v3.py`,
+> `reviewer_fix_perturb_perm_v3.py`, `sra_salmon_pipeline_v3.py`,
+> `zga_tf_ivf_pa_v3.py` (see manuscript Methods for each script's role).
+>
 > Note: the MOFA+ factor training step produces the tables in `processed/`
 > (e.g. `m4_mofa/mofa_multiomics_factors_v2.csv`,
 > `m4_mofa/mofa_multiomics_weights_RNA_v2.csv`). MOFA+ can be run with
@@ -96,6 +144,9 @@ MIT — see [LICENSE](LICENSE).
 
 Liu S, Liu Z, Pei Y. (2026). Multi-omics profiling identifies candidate
 maternal-associated modules in porcine preimplantation embryos.
-*BMC Genomics*. [journal DOI pending].
+*Theriogenology* (under revision). [journal DOI pending].
 
-Code archive: [Zenodo DOI — to be added after GitHub release].
+Code archive: Zenodo, **concept DOI 10.5281/zenodo.22079172**
+(https://doi.org/10.5281/zenodo.22079172), which always resolves to the latest
+released version — currently **v3.2** (2026-12-10). Cite the concept DOI rather
+than a version-specific DOI so that readers are taken to the current release.

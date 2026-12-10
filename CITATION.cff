@@ -8,12 +8,26 @@ authors:
     given-names: "Zenghui"
   - family-names: "Pei"
     given-names: "Yangli"
-repository-code: "https://github.com/[your-github-username]/Porcine-MZT-multiomics"
-url: "https://github.com/[your-github-username]/Porcine-MZT-multiomics"
+version: "v3.2"
+date-released: "2026-12-10"
+repository-code: "https://github.com/peiziyang/Porcine-MZT-multiomics"
+url: "https://zenodo.org/records/22079172"
+identifiers:
+  - description: "Zenodo concept DOI (always resolves to the latest released version)"
+    type: doi
+    value: 10.5281/zenodo.22079172
 abstract: >-
   Analysis code and processed result tables accompanying the manuscript
   "Multi-omics profiling identifies candidate maternal-associated modules in
-  porcine preimplantation embryos" (BMC Genomics, submitted).
+  porcine preimplantation embryos" (Theriogenology, under revision).
+  Version 3.0 introduced the v3 variance decomposition of the MOFA+ model.
+  Version 3.1 added the MOFA+ input matrices, the genome-wide promoter-CpG
+  Mann-Whitney test, and the stage-matched displacement and Waddington-OT
+  sensitivity outputs. Version 3.2 corrects the F1 stability tables so that
+  each row states which MOFA view (methylation or RNA) its weights came from,
+  and adds the archived factor weights of all eleven fitted models so that
+  derived metrics can be recomputed without retraining. v2-semantics outputs
+  are retained as superseded historical comparison.
 keywords:
   - "porcine"
   - "preimplantation embryo"

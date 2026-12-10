@@ -1,0 +1,10 @@
+# v3 gene-set definition summary (2026-12-03)
+
+F1-top44 (v3 METH weights): mapped_in_DESeq2=33/44 | overlap_with_v2_same_factor=1/44
+    overlap vs each v2 set: {'F1': 1, 'F3': 6, 'F4': 2, 'F6': 0}
+F2-top44 (v3 RNA weights): mapped_in_DESeq2=42/44 | overlap_with_v2_same_factor=0/44
+    overlap vs each v2 set: {'F1': 0, 'F3': 0, 'F4': 1, 'F6': 0}
+F4-top44 (v3 RNA weights): mapped_in_DESeq2=36/44 | overlap_with_v2_same_factor=0/44
+    overlap vs each v2 set: {'F1': 4, 'F3': 22, 'F4': 0, 'F6': 0}
+F6-top44 (v3 METH weights): mapped_in_DESeq2=36/44 | overlap_with_v2_same_factor=1/44
+    overlap vs each v2 set: {'F1': 2, 'F3': 0, 'F4': 2, 'F6': 1}
