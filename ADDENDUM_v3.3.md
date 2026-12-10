@@ -110,10 +110,48 @@ that survives both the null and the PA/IVF comparison:
 *Multi-omics profiling of porcine GV oocytes identifies a candidate
 RNA-dominant module reduced in parthenogenetic embryos.*
 
+### Code-only change: the analysis chain now runs from the archive
+
+The v3 scripts were written against the author's local working tree and carried
+absolute roots (`E:/.../2026-07-27-11-58-27`), so a reader who extracted the
+archive and ran one of them hit `FileNotFoundError` immediately. Thirteen v3
+scripts now pass their hard-coded root through a small `_arch_base()` resolver
+inlined at the top of each file:
+
+* if the original path exists, it is returned unchanged — behaviour on the
+  author's machine, and therefore every number already reported, is identical;
+* otherwise the path is remapped onto the extracted archive, where
+  `processed/` sits at the repository root.
+
+The affected scripts are the ones that produce the reported statistics:
+`verify_table2_geneset_perm_v3.py`, `cpg_genomewide_mwu_v3.py`,
+`donor_aware_analysis_v3.py`, `m19_silico_perturbation_v3.py`,
+`m20b_classifier_permutation.py`, `m24_p1_stability_v3.py`,
+`m25_v3_factor_dynamics.py`, `m25b_v3_factor_dynamics_pseudobulk.py`,
+`m25c_v3_lofo_bootstrap.py`, `m5b_stage_matched_displacement.py`,
+`m5_wot_sensitivity_no_gse164812.py`, `m16_factor_go_enrichment_v3.py` and
+`_build_v3_figures.py`.
+
+Checked under a simulated reviewer environment (author's tree absent): twelve of
+the thirteen resolve every input inside the archive. The exception is
+`m16_factor_go_enrichment_v3.py`, which additionally needs the 1.3 GB NCBI
+`gene2go.gz`; that dependency is now listed explicitly in the README rather than
+being discovered as a crash.
+
+Two supporting files were rewritten at the same time. `requirements.txt` now
+reflects the imports the scripts actually use — `matplotlib` is imported by 154
+scripts but was absent from the previous list, as were `statsmodels`,
+`scikit-learn`, `mofapy2`, `pydeseq2`, `harmonypy`, `POT`, `mygene`,
+`adjustText`, `xgboost`, `shap`, `networkx` and `python-docx`. The README's
+Usage section now separates the scripts that run on archived data alone from
+those that additionally need raw or external input, with the required files
+named per script.
+
 ## Unchanged
 
-All v3.2 content is carried over byte-identically, including the corrected F1
-stability tables, the archived factor weights of all eleven fitted models, the
-MOFA+ input matrices, and every figure-generating script. No analysis
-conclusion other than the two additions changed, and no previously published
-number was revised.
+Every **result** file is carried over byte-identically, including the corrected
+F1 stability tables, the archived factor weights of all eleven fitted models,
+the MOFA+ input matrices, and the output of every figure-generating script. The
+changes above touch only how paths are resolved and how dependencies are
+documented. No analysis conclusion changed and no previously published number
+was revised.
