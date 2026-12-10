@@ -21,11 +21,31 @@ import warnings
 warnings.filterwarnings('ignore')
 
 BASE = "E:/Workbuddy/2026-07-27-11-58-27"
-OUTDIR = os.path.join(BASE, "data", "processed", "salmon_out")
-GTF = os.path.join(BASE, "data", "reference", "Sus_scrofa.Sscrofa11.1.113.withZGA.gtf.gz")
-RES = os.path.join(BASE, "data", "processed", "m4_mofa", "geneset_test", "embryo_pseudobulk_deseq2_v3")
-GS = os.path.join(BASE, "data", "processed", "m4_mofa", "geneset_test",
-                  "Table_S4_gene_set_membership_v3.csv")
+
+def _p(*parts):
+    """Resolve <project>/<parts...> at run time.
+
+    Returns the author's path when it exists, otherwise maps it onto the
+    extracted archive (where the contents of data/ sit at the archive root).
+    Set MZT_ROOT to run against a different working tree.
+    """
+    root = os.environ.get("MZT_ROOT")
+    if root:
+        return os.path.join(root, *parts)
+    p = os.path.join(BASE, *parts)
+    if os.path.exists(p):
+        return p
+    archive = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    rel = "/".join(parts)
+    if rel == "data" or rel.startswith("data/"):
+        rel = rel[4:].lstrip("/")
+    return os.path.join(archive, rel)
+
+OUTDIR = _p("data", "processed", "salmon_out")
+GTF = _p("data", "reference", "Sus_scrofa.Sscrofa11.1.113.withZGA.gtf.gz")
+RES = _p("data", "processed", "m4_mofa", "geneset_test", "embryo_pseudobulk_deseq2_v3")
+GS = _p("data", "processed", "m4_mofa", "geneset_test",
+        "Table_S4_gene_set_membership_v3.csv")
 FACTORS = ['F1', 'F2', 'F4', 'F6']
 os.makedirs(RES, exist_ok=True)
 rng = np.random.default_rng(42)
@@ -63,7 +83,7 @@ counts = counts[meta.index]
 print("gene-level counts:", counts.shape, flush=True)
 
 # ---------- SRR -> embryo mapping (correlation with author FPKM columns) ----------
-with gzip.open(os.path.join(BASE, "data/GSE164812/GSE164812_gene_FPKM_matrix.txt.gz"), 'rt') as f:
+with gzip.open(_p("data/GSE164812/GSE164812_gene_FPKM_matrix.txt.gz"), 'rt') as f:
     fpm = pd.read_csv(f, sep='\t', index_col=0)
 fpm = fpm[[c for c in fpm.columns if str(c).split()[0] in ('IVF', 'PA')]]
 shared = [g for g in fpm.index if g in counts.index]
@@ -221,7 +241,7 @@ other = [c for c in cell_keep if c not in set(set_ids)]
 rng.shuffle(other)
 val_ids = set_ids + other[:3000]
 res_cell = run_glm(counts.loc[val_ids], meta_cell, 'cell')
-m15 = pd.read_csv(os.path.join(BASE, "data/processed/deseq2/m15_deseq2_overall_IVFvsPA_stageAdj.csv"))
+m15 = pd.read_csv(_p("data/processed/deseq2/m15_deseq2_overall_IVFvsPA_stageAdj.csv"))
 mg = res_cell.merge(m15[['gene', 'log2FoldChange']], on='gene', suffixes=('_glm', '_pyde'))
 ok = mg[(mg['log2FoldChange_glm'].abs() < 25) & (mg['log2FoldChange_pyde'].abs() < 25)]
 r_all = spearmanr(mg['log2FoldChange_glm'], mg['log2FoldChange_pyde']).statistic
@@ -236,7 +256,7 @@ res_emb = run_glm(counts_f, meta_emb, 'embryo')
 res_emb.to_csv(os.path.join(RES, "nbglm_embryo_level_PAvsIVF_stageAdj_v3.csv"), index=False)
 
 # ---------- gene-set permutation test (Table 2 protocol) ----------
-MF = os.path.join(BASE, "data", "processed", "m4_mofa")
+MF = _p("data", "processed", "m4_mofa")
 lfc_by_sym = {}
 for _, r in res_emb.iterrows():
     s = r['gene_symbol']

@@ -108,14 +108,13 @@ belongs to.
 **Tier 1 — runs on the archived data alone.** These scripts read only files in
 `processed/` and reproduce the numbers reported in the manuscript: the four
 gene-set permutation tests (`verify_table2_geneset_perm_v3.py`), the
-embryo-level summary and its BH column (`make_embryo_level_summary.py`,
-`m16d_nbglm_embryo_sensitivity_v3.py`), the atlas projections and their
-gene-identity null (`m26_projection_expr_matched_null.py`), the factor dynamics
-and stability metrics (`m25c_v3_lofo_bootstrap.py`), the genome-wide
-promoter-CpG test (`cpg_genomewide_mwu_v3.py`), the stage-matched displacement
-and OT sensitivity (`m5b_stage_matched_displacement.py`,
-`m5_wot_sensitivity_no_gse164812.py`), cross-species orthology
-(`m22_ortholog_crossspecies_v3.py`), and the two consistency checks that
+embryo-level summary and its BH column (`make_embryo_level_summary.py`), the
+atlas projections and their gene-identity null
+(`m26_projection_expr_matched_null.py`), the factor dynamics and stability
+metrics (`m25c_v3_lofo_bootstrap.py`), the genome-wide promoter-CpG test
+(`cpg_genomewide_mwu_v3.py`), the stage-matched displacement and OT sensitivity
+(`m5b_stage_matched_displacement.py`,
+`m5_wot_sensitivity_no_gse164812.py`), and the two consistency checks that
 re-derive the headline counts from the stored tables (`verify_numbers.py`,
 `verify_fig2d_fig8.py`). Paths resolve relative to the archive, so these run
 after extraction without editing, provided the Python dependencies in
@@ -138,12 +137,26 @@ For the Tier 2 scripts, download the raw data listed under *Data availability*
 into `data/raw/` and adjust the path variables at the top of each script
 (`BASE`, `ROOT`, `OUT`) to your environment. `code/cgmap_to_gene_v2.py` uses
 `CG_DIR`, `GTF`, `OUT`; `code/run_pipeline.sh` uses `BIN`, `SRADIR`, `TMP`,
-`LOGDIR`, `OUTDIR`.
+`LOGDIR`, `OUTDIR`. Three scripts also accept an environment variable instead
+of editing: `MZT_ROOT` (project root) for
+`m16d_nbglm_embryo_sensitivity_v3.py` and `m22_ortholog_crossspecies_v3.py`,
+and `MZT_GTF` (gunzipped *Sus scrofa* GTF) for `cpg_depth_wsl.py`.
 
 The v3 scripts that ship with a `_arch_base()` resolver at the top return the
 original hard-coded path whenever it exists and otherwise map it onto the
 extracted archive, so they behave identically on the original working tree and
 on a fresh extraction.
+
+**One script is a producer, not a consumer.** `m13b_mofa_v3_fixed.py` refits
+the MOFA+ model and overwrites `mofa_multiomics_model_v3.hdf5` together with
+the factor, weight and variance tables derived from it. The fit is seeded
+(`seed=42`) but not bit-reproducible across machines, BLAS builds or `mofapy2`
+versions: a refit here reproduced the weight vectors at r > 0.999 and recovered
+42–43 of the 44 genes in each gene set, changed 1–2 members per set, and moved
+the perturbation P values by up to 0.12. The tables in this archive are the run
+the manuscript reports. Everything downstream of the fitted model is
+deterministic; if you refit, restore the shipped tables before running anything
+else.
 
 ### Column semantics in `processed/m3_ivf_vs_pa_results.csv`
 

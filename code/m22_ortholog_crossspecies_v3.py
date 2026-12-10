@@ -32,8 +32,28 @@ from scipy.stats import spearmanr
 from collections import defaultdict
 
 BASE = "E:/Workbuddy/2026-07-27-11-58-27"
-MF = f"{BASE}/data/processed/m4_mofa"
-EXT = f"{BASE}/data/external/ncbi_gene"
+
+def _p(*parts):
+    """Resolve <project>/<parts...> at run time.
+
+    Returns the author's path when it exists, otherwise maps it onto the
+    extracted archive (where the contents of data/ sit at the archive root).
+    Set MZT_ROOT to run against a different working tree.
+    """
+    root = os.environ.get("MZT_ROOT")
+    if root:
+        return os.path.join(root, *parts)
+    p = os.path.join(BASE, *parts)
+    if os.path.exists(p):
+        return p
+    archive = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    rel = "/".join(parts)
+    if rel == "data" or rel.startswith("data/"):
+        rel = rel[4:].lstrip("/")
+    return os.path.join(archive, rel)
+
+MF = _p("data", "processed", "m4_mofa")
+EXT = _p("data", "external", "ncbi_gene")
 PIG_TAX, HU_TAX, MO_TAX = 9823, 9606, 10090
 N_PERM, SEED = 10000, 42
 rng = np.random.default_rng(SEED)

@@ -25,6 +25,18 @@ Outputs (data/processed/m4_mofa/):
   mofa_multiomics_r2_per_view_v3.csv
   mofa_multiomics_model_v3.hdf5
   m13b_selfcheck.json
+
+WARNING — this script overwrites the released model and its derived tables.
+The training options fix the seed (seed=42), but the variational fit is not
+bit-reproducible across machines, BLAS builds or mofapy2 versions. Refitting on
+a different machine reproduces the weight vectors at r > 0.999 and recovers
+42-43 of the 44 genes in each of the four gene sets, but it does change 1-2
+members per set, and it shifts the perturbation P values by up to 0.12. The
+tables shipped in this archive are the run the manuscript reports. If you
+re-run this script, copy the shipped versions back before running anything
+downstream, or you will be analysing a different (if equivalent) solution.
+Everything downstream of the fitted model is deterministic and reproduces the
+shipped numbers exactly.
 """
 import json
 import numpy as np

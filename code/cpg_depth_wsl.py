@@ -6,12 +6,21 @@ Input: tab-separated CG lines from stdin
 import sys, bisect
 from collections import defaultdict
 
-# Parse GTF (fast, once)
-chrom_genes = defaultdict(list)
-with open('/mnt/e/Workbuddy/2026-07-27-11-58-27/data/raw/pig_genes.gtf') as fh:
-# The GTF needs to be decompressed first
+# Parse GTF (fast, once). The annotation is not shipped in the archive, so the
+# path is taken from MZT_GTF; the default is the author's working tree.
 import gzip
-with gzip.open('/mnt/e/Workbuddy/2026-07-27-11-58-27/data/raw/pig_genes.gtf.gz', 'rt') as fh:
+import os
+chrom_genes = defaultdict(list)
+GTF = os.environ.get(
+    "MZT_GTF",
+    "E:/Workbuddy/2026-07-27-11-58-27/data/raw/pig_genes.gtf.gz",
+)
+if not os.path.exists(GTF):
+    sys.exit(
+        "gene annotation not found: %s\n"
+        "Set MZT_GTF to a gunzipped Sus scrofa GTF (gene features)." % GTF
+    )
+with gzip.open(GTF, 'rt') as fh:
     for line in fh:
         if line[0] == '#': continue
         p = line.strip().split('\t')

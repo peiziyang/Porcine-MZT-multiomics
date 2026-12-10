@@ -193,7 +193,8 @@ fig.suptitle("P1 Statistical Stability Analyses", fontsize=14, fontweight="bold"
 # A: LO-donor F1 core gene recovery
 ax = axes[0]
 all_donor_labels = ["Full"] + all_donors
-core_counts = [sum(full_result["f1_core_in_top10"])] + [sum(r["f1_core_in_top10"]) for r in lo_results]
+core_counts = ([sum(full_result["f1_core_in_top10"])]
+               + [r["core_f1_present"] for r in lo_results])
 ax.bar(all_donor_labels, core_counts, color="#377EB8", edgecolor="black")
 ax.axhline(y=5, color="red", ls="--", label="all 5 core genes")
 ax.set_ylim(0, 6)

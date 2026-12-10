@@ -30,6 +30,7 @@ def _arch_base(p):
 # ---------------------------------------------------------------------------
 
 from pathlib import Path
+import os
 import sys
 import warnings
 
@@ -46,7 +47,11 @@ from sklearn.preprocessing import StandardScaler
 warnings.filterwarnings("ignore")
 
 BASE = Path(_arch_base("E:/Workbuddy/2026-07-27-11-58-27"))
-PROC = BASE / "processed"
+# `processed/` lives under `data/` in the working tree and at the archive root,
+# so it needs its own resolver rather than being joined onto BASE.
+PROC = Path(_arch_base("E:/Workbuddy/2026-07-27-11-58-27/data/processed"))
+if not PROC.is_dir() and os.environ.get("MZT_PROCESSED"):
+    PROC = Path(os.environ["MZT_PROCESSED"])
 OUT = PROC / "m5_sensitivity_noGSE164812"
 OUT.mkdir(parents=True, exist_ok=True)
 

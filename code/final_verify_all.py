@@ -1,5 +1,17 @@
 #!/usr/bin/env python
-"""投稿前最终核实：正文关键数字 vs 数据源文件"""
+"""SUPERSEDED — v2 sanity check, kept for provenance only. Do not run.
+
+This script checks a five-factor (v2) decomposition: it asserts F1 RNA
+variance = 30.7%, F1 cross-view r = 0.84, and it looks for an `F3_member`
+column in the gene-set table. None of those exist in the released data. The
+manuscript reports the seven-factor v3 decomposition, in which the cross-view
+correlation is 0.132 (F2) and F1 is methylation-dominant; see ADDENDUM_v3.2.md.
+
+It also reads `_docx_verify.txt` from the project root, which is not
+distributed, so it cannot run from this archive. Use `verify_numbers.py`,
+`verify_fig2d_fig8.py` and `verify_table2_geneset_perm_v3.py` instead — those
+are the checks that match the released tables.
+"""
 import re, os
 import pandas as pd
 import numpy as np

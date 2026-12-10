@@ -105,7 +105,9 @@ for gid, cells in gene_methyl.items():
             meth_data[cid] = {}
         meth_data[cid][gid] = vals
 
-meth_df = pd.DataFrame(meth_data).T.fillna(meth_df.median())
+meth_df = pd.DataFrame(meth_data).T
+if not meth_df.empty:
+    meth_df = meth_df.fillna(meth_df.median())
 print(f"  {meth_df.shape}", flush=True)
 meth_df.to_csv(os.path.join(OUT_DIR, "methylation_matrix.csv"))
 print(f"  Saved", flush=True)

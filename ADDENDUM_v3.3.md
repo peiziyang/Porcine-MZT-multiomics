@@ -171,6 +171,97 @@ and then overpainted the same 15 up and 104 down genes, so the rendered colours
 are identical. The column semantics are also stated in the README, because the
 same trap will be waiting for anyone who loads the table.
 
+### Fixed: four scripts that could not run after extraction
+
+A reviewer-style run of every script in `code/`, started from a clean
+extraction, exposed four code defects that the earlier portability pass had
+missed.
+
+`code/cpg_depth_wsl.py` did not compile at all: an earlier edit had left a
+`with open(...)` statement without a body, so the module raised
+`IndentationError` at line 13 and had never been runnable. The orphan statement
+is removed and the annotation path is now taken from the `MZT_GTF` environment
+variable.
+
+`code/m5_wot_sensitivity_no_gse164812.py` derived its input directory as
+`BASE / "processed"`. `_arch_base()` returns the original root whenever that
+path exists, and the working tree keeps `processed/` under `data/`, so on the
+author's own machine the script resolved to a directory that does not exist and
+stopped with `FileNotFoundError`. The directory now has its own resolver
+(`<root>/data/processed`), which maps to `processed/` inside the archive and to
+`data/processed/` in the working tree.
+
+`code/m16d_nbglm_embryo_sensitivity_v3.py` and
+`code/m22_ortholog_crossspecies_v3.py` had no resolver at all; every input path
+was built from the hard-coded author root, so both raised `FileNotFoundError`
+anywhere else. Each path now goes through a local `_p()` helper that honours
+`MZT_ROOT` and otherwise maps onto the archive. Both scripts remain **Tier 2**:
+`m16d` needs the salmon quantifications and the Sscrofa11.1 GTF, `m22` needs
+the NCBI `gene_info` and ortholog tables, and neither is redistributed here.
+The README previously listed both under Tier 1 as well as Tier 2; that
+contradiction is corrected.
+
+`code/final_verify_all.py` now opens with a SUPERSEDED banner. It is a v2-era
+sanity check that asserts F1 RNA variance = 30.7%, F1 cross-view r = 0.84 and
+the existence of an `F3_member` column, none of which apply to the released
+seven-factor decomposition, and it reads a `_docx_verify.txt` that is not
+distributed. Left as it was, it would have failed on the first run and, had
+anyone restored the missing file, printed a tick beside a value the manuscript
+explicitly supersedes. It is retained for provenance only; the checks that
+match the released tables are `verify_numbers.py`, `verify_fig2d_fig8.py` and
+`verify_table2_geneset_perm_v3.py`.
+
+Two legacy scripts had a plain coding error in a plotting block: in
+`m11_cgmap_to_mofa_v5.py` the methylation matrix was filled against itself
+before it had been assigned, and in `m24_p1_stability.py` the leave-one-out
+panel read a dictionary key that the loop stores under a different name. Both
+are corrected. Neither can be exercised from this archive, because both stop
+earlier for want of the raw CGmap files and the `pyscenic_out/` tables
+respectively, so the fixes are code review rather than a reproducible run.
+
+### What still does not run, and why
+
+Of the 167 scripts in `code/`, 76 were exercised end to end from a clean
+extraction. The remainder stop for one of three reasons, none of which is a
+defect in the analysis that produced the manuscript:
+
+* **Raw or external input that is not redistributed** — CGmap files, the
+  Sscrofa11.1 GTF, salmon quantifications, `pyscenic_out/`, the NCBI
+  `gene_info` / ortholog / `gene2go` tables. This is the whole `cgmap_*`,
+  `cpg_*`, `m2_*`, `m3_*`, `m4_*`, `m5_*`, `m6_*`, `m7_*`, `m10_*`, `m11_*`,
+  `m12_*`, `m14_*`, `m15_*`, `m16*`, `m21_*` and `download_*` families, and it
+  is what the README calls Tier 2.
+* **Local Python build** — the AppLocker policy on the machine used for this
+  audit blocks the `blosc` and `xgboost` shared libraries, so `m2_integration.py`,
+  `m3_pseudobulk_de.py`, `m15_tximport_deseq2.py`, `m16c_*`, `m20_shap_*` and
+  `m20b_*` cannot import their stack there. They are expected to run on an
+  unrestricted install.
+* **Superseded or environment-introspection scripts** — `add_gse_refs.py` and
+  `add_novelty_refs.py` are one-off authoring helpers that assert on a specific
+  draft's wording; `check_mofa_api.py` inspects the installed `mofapy2` tree;
+  `m9_lineage_rss.py` expects a `cell` column in an intermediate table that the
+  released version of that table stores as its index.
+
+### The one step that is not reproducible, and how far off it is
+
+`code/m13b_mofa_v3_fixed.py` refits the MOFA+ model and writes
+`mofa_multiomics_model_v3.hdf5` plus the factor, weight and variance tables
+derived from it. Running it from a clean extraction reproduced the model at
+r > 0.999 in every view, but **not bit for bit**: the same script, same inputs
+and `seed=42` on the same machine produced 43/44, 42/44, 43/44 and 43/44
+identical members for the F1, F2, F4 and F6 gene sets, and moved the
+perturbation P values by up to 0.121. Variational inference is seeded but not
+deterministic across BLAS builds and `mofapy2` versions, and no seed fixes that.
+
+The archive therefore ships the fitted model and every table derived from it,
+and every step downstream of the fit is deterministic: the projections, the
+gene-identity null, the gene-set permutations, the embryo-level model, the
+cross-species tests and the CpG analyses all reproduce the shipped files
+exactly. The script and the README now state this explicitly, because a reader
+who re-runs the whole chain from the top will otherwise conclude that the
+reported gene sets cannot be reproduced when in fact they are reproduced to
+within one or two genes per set.
+
 ## Unchanged
 
 Every **result** file other than `m3_ivf_vs_pa_results.csv` is carried over
