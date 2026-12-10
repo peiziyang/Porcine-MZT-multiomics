@@ -221,9 +221,11 @@ respectively, so the fixes are code review rather than a reproducible run.
 
 ### What still does not run, and why
 
-Of the 167 scripts in `code/`, 76 were exercised end to end from a clean
-extraction. The remainder stop for one of three reasons, none of which is a
-defect in the analysis that produced the manuscript:
+Of the 167 scripts in `code/`, 86 ran to completion in a batch pass over the
+extracted archive, and the Tier 1 set was additionally run individually;
+together they cover every script whose inputs are shipped here. The remainder
+stop for one of three reasons, none of which is a defect in the analysis that
+produced the manuscript:
 
 * **Raw or external input that is not redistributed** — CGmap files, the
   Sscrofa11.1 GTF, salmon quantifications, `pyscenic_out/`, the NCBI
