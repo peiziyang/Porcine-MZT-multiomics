@@ -2,7 +2,7 @@
 
 Analysis code and processed data accompanying the manuscript:
 
-> Liu S, Liu Z, Pei Y. *Multi-omics profiling identifies candidate maternal-associated modules in porcine preimplantation embryos.* Theriogenology (revision under review, manuscript THERIO-D-26-01264).
+> Liu S, Liu Z, Pei Y. *Multi-omics profiling of porcine GV oocytes identifies a candidate RNA-dominant module reduced in parthenogenetic embryos.* Theriogenology (revision under review, manuscript THERIO-D-26-01264).
 
 ## Overview
 
@@ -13,9 +13,9 @@ with multi-omics factor analysis (MOFA+), projected the inferred modules onto a
 single-cell developmental atlas, and cross-compared them with an independent
 parthenogenetic (PA) / *in vitro* fertilization (IVF) bulk RNA-seq cohort.
 
-## Version 3.2 (v3 reanalysis)
+## Version 3.3 (v3 reanalysis)
 
-This release (v3.2) accompanies the revised manuscript and reflects the **v3
+This release (v3.3) accompanies the revised manuscript and reflects the **v3
 variance decomposition** of the MOFA+ model. Under v3, factor semantics are:
 
 | Factor | v3 view | Share | Note |
@@ -43,12 +43,18 @@ comparison. All v3 results use files suffixed `_v3` (e.g.
 - **v3.1** (2026-12-07) — added the MOFA+ input matrices, the genome-wide
   promoter-CpG Mann–Whitney test, and the stage-matched displacement and
   Waddington-OT sensitivity outputs.
-- **v3.2** (2026-12-10, **current**) — corrects the F1 stability tables so each
+- **v3.2** (2026-12-10) — corrects the F1 stability tables so each
   row states which MOFA view (methylation or RNA) its weights came from, and
   adds the archived factor weights of all eleven fitted models
   (`stability_all_factors_v3.npz`) so derived metrics can be recomputed without
   retraining. No analysis conclusion changed; all other files are byte-identical
   to v3.1. See `ADDENDUM_v3.2.md`.
+- **v3.3** (2026-12-10, **current**) — adds a **gene-identity null** for the
+  atlas projections (the 44 leading weights of each factor are reassigned to
+  expression-matched surrogate genes with all other weights held fixed,
+  10,000 permutations, seed 42) and a traceable embryo-level summary table that
+  makes the Benjamini–Hochberg column reproducible. No existing file changed.
+  See `ADDENDUM_v3.3.md`.
 
 ## Data availability
 
@@ -128,6 +134,9 @@ organized by analysis module. The main modules are:
 > `m25c_v3_lofo_bootstrap.py`, `verify_table2_geneset_perm_v3.py`,
 > `donor_aware_analysis_v3.py`, `cpg_v3_recompute.py`, `regen_tables_v3.py`,
 > `reviewer_fix_perturb_perm_v3.py`, `sra_salmon_pipeline_v3.py`,
+> `m26_projection_expr_matched_null.py` (gene-identity null for the atlas
+> projections), `make_embryo_level_summary.py` (re-derives the embryo-level
+> summary table including the BH column),
 > `zga_tf_ivf_pa_v3.py` (see manuscript Methods for each script's role).
 >
 > Note: the MOFA+ factor training step produces the tables in `processed/`
@@ -142,11 +151,11 @@ MIT — see [LICENSE](LICENSE).
 
 ## How to cite
 
-Liu S, Liu Z, Pei Y. (2026). Multi-omics profiling identifies candidate
-maternal-associated modules in porcine preimplantation embryos.
+Liu S, Liu Z, Pei Y. (2026). Multi-omics profiling of porcine GV oocytes
+identifies a candidate RNA-dominant module reduced in parthenogenetic embryos.
 *Theriogenology* (under revision). [journal DOI pending].
 
 Code archive: Zenodo, **concept DOI 10.5281/zenodo.22079172**
 (https://doi.org/10.5281/zenodo.22079172), which always resolves to the latest
-released version — currently **v3.2** (2026-12-10). Cite the concept DOI rather
+released version — currently **v3.3** (2026-12-10). Cite the concept DOI rather
 than a version-specific DOI so that readers are taken to the current release.
