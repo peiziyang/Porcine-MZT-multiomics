@@ -8,9 +8,14 @@ Design:
 - Cluster terminal E8 cells into K=3 fate clusters; propagate coupling mass forward
   to obtain, for each cell, a probability distribution over the 3 terminal fates.
 - Fate entropy = plasticity; max fate probability = commitment.
-- Map IVF/PA 1C/2C/4C/8C to E2/E3/E4/E5 and compute their OT developmental
-  displacement as RMS distance to the corresponding in_vivo stage distribution
-  in the standardised Harmony space.
+- Map IVF/PA 1C/2C/4C/8C to the equivalent atlas stages E1/E2/E3/E3 and compute
+  their OT developmental displacement as RMS distance to the corresponding
+  in_vivo stage distribution in the standardised Harmony space.
+  Stage equivalence follows the encoding used by the atlas (GSE168106, Zhi et al.
+  2022): oocyte = E0, zygote = E1, 2-cell = E2, and 4-cell and 8-cell = E3
+  (E4 = early morula, E5 = late morula). There is no separate E4/E5 equivalence
+  for cleavage-stage embryos, and no atlas stage corresponds to 1-cell other
+  than the zygote (E1).
 
 Outputs:
   m5_waddington_ot.png            4-panel figure
@@ -112,11 +117,14 @@ meta_ot['fate_entropy'] = entropy
 meta_ot['max_fate_prob'] = maxprob
 
 # ---------- 5. IVF/PA developmental displacement ----------
-stage_map = {'1C':'E2','2C':'E3','4C':'E4','8C':'E5'}
+# Stage equivalence as encoded in GSE168106 (Zhi et al. 2022, Cell Res):
+# oocyte = E0, zygote = E1, 2-cell = E2, 4-cell and 8-cell = E3, morula = E4/E5.
+# 4C and 8C therefore share the E3 reference; E4/E5 are morula and are not used.
+stage_map = {'1C':'E1','2C':'E2','4C':'E3','8C':'E3'}
 displacements = []
 
 # in_vivo self-reference (same-stage cells vs same-stage distribution)
-for s in ['E2','E3','E4','E5']:
+for s in ['E1','E2','E3']:
     X_ref = stage_cells[s]
     for i, z in enumerate(X_ref):
         d2 = np.sum((X_ref - z)**2, axis=1)
@@ -180,7 +188,7 @@ ax = axes[1,0]
 positions, data_list, labels = [], [], []
 pos = 0
 colors = []
-for s in ['E2','E3','E4','E5']:
+for s in ['E1','E2','E3']:
     for c, color in [('in_vivo','#2ca02c'), ('IVF','#d62728'), ('PA','#1f77b4')]:
         vals = disp_df[(disp_df['condition']==c)&(disp_df['ref_stage']==s)]['displacement'].values
         data_list.append(vals)
@@ -223,8 +231,8 @@ print("saved m5_ot_vivo_fate.csv, m5_ot_displacement.csv")
 print("\nMean displacement (std. HPC units) by condition & reference stage:")
 print(disp_df.groupby(['condition','ref_stage'])['displacement'].agg(['mean','std','count']).round(3))
 
-print("\nOverall mean displacement across matched stages E2-E5:")
-print(disp_df[disp_df['ref_stage'].isin(['E2','E3','E4','E5'])].groupby('condition')['displacement'].agg(['mean','std','count']).round(3))
+print("\nOverall mean displacement across matched stages E1-E3:")
+print(disp_df[disp_df['ref_stage'].isin(['E1','E2','E3'])].groupby('condition')['displacement'].agg(['mean','std','count']).round(3))
 
 print("\nFate entropy by stage:")
 print(meta_ot.groupby('stage')['fate_entropy'].agg(['mean','std','count']).round(3))
