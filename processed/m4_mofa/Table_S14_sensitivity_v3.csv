@@ -1,0 +1,8 @@
+factor,r2_RNA_published,r2_RNA_lnCPM,r2_METH_published,r2_METH_lnCPM,r2_METH_truezeros,r2_RNA_truezeros,score_r_lnCPM,score_r_truezeros,spearman_vs_library_size,truezeros_interval,truezeros_source,r2_METH_truezeros_body_audit,r2_RNA_truezeros_body_audit,score_r_truezeros_body_audit
+F1,0.0,0.01,57.83,57.81,61.0,0.01,1.0,0.998,0.301,gene span (start-1..end-1); true zeros kept,cgmap_span_keep0/r2_per_view_keep0span.csv,57.23,0.01,0.987
+F2,38.75,20.0,0.59,1.04,0.53,38.73,-0.83,1.0,0.764,gene span (start-1..end-1); true zeros kept,cgmap_span_keep0/r2_per_view_keep0span.csv,0.3,38.8,-1.0
+F3,0.01,0.05,14.68,14.66,12.97,0.05,1.0,-0.999,-0.194,gene span (start-1..end-1); true zeros kept,cgmap_span_keep0/r2_per_view_keep0span.csv,15.37,0.05,-0.988
+F4,11.14,14.56,0.0,0.0,0.0,11.15,-0.958,1.0,0.137,gene span (start-1..end-1); true zeros kept,cgmap_span_keep0/r2_per_view_keep0span.csv,0.0,11.21,0.999
+F5,3.64,5.04,0.6,0.04,0.57,3.67,0.024,-0.996,0.086,gene span (start-1..end-1); true zeros kept,cgmap_span_keep0/r2_per_view_keep0span.csv,5.03,0.01,-0.993
+F6,0.0,0.02,4.16,4.15,4.15,0.01,0.03,0.998,-0.28,gene span (start-1..end-1); true zeros kept,cgmap_span_keep0/r2_per_view_keep0span.csv,0.25,3.57,-0.989
+F7,0.0,0.01,2.5,2.5,2.05,0.01,0.149,0.984,-0.057,gene span (start-1..end-1); true zeros kept,cgmap_span_keep0/r2_per_view_keep0span.csv,1.95,0.02,0.952

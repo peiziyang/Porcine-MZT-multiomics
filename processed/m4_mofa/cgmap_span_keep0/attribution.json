@@ -1,0 +1,12 @@
+{
+  "H_zero": {
+    "F1_r2_METH": 60.79,
+    "F1_top44_overlap": 14,
+    "F1_weight_r": 0.7607
+  },
+  "H_resid": {
+    "F1_r2_METH": 57.93,
+    "F1_top44_overlap": 41,
+    "F1_weight_r": 0.9956
+  }
+}

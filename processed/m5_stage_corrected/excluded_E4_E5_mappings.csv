@@ -1,0 +1,5 @@
+condition,stage,ref_stage,mean,count
+IVF,4C,E4,9.958,9
+IVF,8C,E5,9.629,3
+PA,4C,E4,9.405,8
+PA,8C,E5,8.808,3

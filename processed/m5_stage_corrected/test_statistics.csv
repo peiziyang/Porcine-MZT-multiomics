@@ -1,0 +1,8 @@
+comparison,obs_diff,perm_p,n_ivf,n_pa
+"IVF vs PA (embryos, all four matched stages)",0.729469058608089,0.3913918898439022,10,10
+"IVF vs PA (embryos, 1C vs E1)",2.0474496124794364,0.1,3,3
+"IVF vs PA (embryos, 2C vs E2)",0.2626117634905736,0.3,3,3
+"IVF vs PA (embryos, 4C vs E3)",0.025263583527745936,1.0,3,3
+"IVF vs PA (embryos, 8C vs E3)",0.28871570758762033,,1,1
+"IVF vs in_vivo (embryos vs donors, all four matched stages)",0.9372564134832846,0.25777422257774224,10,4
+"PA vs in_vivo (embryos vs donors, all four matched stages)",0.20778735487519562,0.8623137686231377,10,4
