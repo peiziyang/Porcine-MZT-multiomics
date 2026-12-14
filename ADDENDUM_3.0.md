@@ -2,9 +2,8 @@
 
 This is the first public release of the archive, shipped as **3.0**. It supersedes every
 earlier build. Those were internal drafts under v-prefixed labels (`v3.1` … `v3.7`); only one
-of them, `v3.4`, was ever deposited; this release supersedes it, but the record stays online
-at 25053072 because Zenodo does not let a published record be removed from an account (§9).
-The release label is therefore a fresh start and does not order against the draft
+of them, `v3.4`, was ever deposited, and it is being withdrawn together with this release
+(§9). The release label is therefore a fresh start and does not order against the draft
 labels — `3.0` is the first release, not a step below `v3.4`.
 
 **Archive size:** 458 entries, listed by `MANIFEST.csv` except the manifest itself (457 rows).
@@ -200,7 +199,7 @@ stages — is unchanged, and remains the honest description.
 | Draft label | What it was | Deposited? |
 |---|---|---|
 | `v3.0` … `v3.3` | internal builds, 261–297 entries | no |
-| `v3.4` | internal build, 304 entries | **yes — record 25053072, superseded here but still online** |
+| `v3.4` | internal build, 304 entries | **yes — record 25053072, now withdrawn** |
 | `v3.5`, `v3.6` | internal builds, 310 and 366 entries | no |
 | `v3.7` | internal build, 464 entries, never completed | no |
 | **`3.0`** | **this release, 458 entries** | this deposit |
