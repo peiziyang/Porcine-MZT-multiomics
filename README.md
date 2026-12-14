@@ -13,51 +13,74 @@ with multi-omics factor analysis (MOFA+), projected the inferred modules onto a
 single-cell developmental atlas, and cross-compared them with an independent
 parthenogenetic (PA) / *in vitro* fertilization (IVF) bulk RNA-seq cohort.
 
-## Version 3.3 (v3 reanalysis)
+## Version 3.0 (primary model)
 
-This release (v3.3) accompanies the revised manuscript and reflects the **v3
-variance decomposition** of the MOFA+ model. Under v3, factor semantics are:
+This release (3.0) accompanies the revised manuscript and ships the **primary**
+MOFA+ fit — the fit every number in the manuscript comes from. Seven factors;
+RNA view = ln(CPM+1) with the library size taken as the sum of the 2,552 analysed
+genes; methylation view = gene-span CpG methylation with true zeros retained and
+the 12 uncovered cells left as NA rather than imputed; spike-and-slab priors with
+ARD on the weights; 1,000 iterations; seed 42. Per-factor variance explained
+(`processed/m4_mofa/primary_v2/r2_primary.csv`):
 
-| Factor | v3 view | Share | Note |
-| --- | --- | --- | --- |
-| F1 | methylation | 57.8% | leading methylation factor; RNA share 0.002% |
-| F2 | RNA | 38.8% | leading RNA factor |
-| F4 | RNA | 11.1% | stage-increasing program reduced in PA embryos |
-| F6 | methylation | — | secondary methylation factor |
+| Factor | Leading view | R² in that view | Other view | Role |
+| --- | --- | --- | --- | --- |
+| F1 | methylation | 61.0% | 0.01% | leading methylation factor |
+| F2 | RNA | 20.0% | 0.9% | sequencing-depth axis (R² = 0.723 on depth) |
+| F3 | RNA | 14.5% | 0.002% | RNA-informative; 35 of its 44 top weights are negative, so the score *falls* as the corresponding transcripts rise |
+| F4 | methylation | 12.9% | 0.05% | stage-increasing RNA program spanning the ZGA window, reduced in PA embryos |
+| F5 | RNA | 5.0% | 0.04% | RNA-informative |
+| F6 | methylation | 4.2% | 0.01% | secondary methylation factor |
+| F7 | methylation | 2.0% | 0.005% | secondary methylation factor |
 
-Files following the v2 factor semantics are retained under their `_v2` names as
-**historical comparison only** and are superseded; the earlier five-gene set
-(DNMT1, ZP3, ZP4, GDF9, RARRES1) is retained only as a post hoc historical
-comparison. All v3 results use files suffixed `_v3` (e.g.
-`processed/m4_mofa/mofa_multiomics_factors_v3.csv`,
-`processed/m4_mofa/geneset_test/gene_set_permutation_results_v3.csv`,
-`processed/m4_mofa/geneset_test/embryo_pseudobulk_deseq2_v3/bootstrap_ci_summary_nbglm_v3.csv`,
-`processed/zga_tf_ivf_pa_v3/zga_tf_ivf_pa_all_tests_v3.csv`).
+Total variance explained: 81.1% methylation, 39.6% RNA.
 
-**Version history:**
-- **v1.0** (2026-08-24) — initial archive.
-- **v2.0** (2026-09-20) — original submission analysis.
-- **v3.0** (2026-12-04) — v3 variance decomposition, embryo-level NB-GLM,
-  formal-orthology cross-species permutation, single-ZGA-TF comparison, atlas
-  revised to 1,910 cells with GSE164812 removed to keep SRP301735 independent.
-- **v3.1** (2026-12-07) — added the MOFA+ input matrices, the genome-wide
-  promoter-CpG Mann–Whitney test, and the stage-matched displacement and
-  Waddington-OT sensitivity outputs.
-- **v3.2** (2026-12-10) — corrects the F1 stability tables so each
-  row states which MOFA view (methylation or RNA) its weights came from, and
-  adds the archived factor weights of all eleven fitted models
-  (`stability_all_factors_v3.npz`) so derived metrics can be recomputed without
-  retraining. No analysis conclusion changed; all other files are byte-identical
-  to v3.1. See `ADDENDUM_v3.2.md`.
-- **v3.3** (2026-12-10, **current**) — adds a **gene-identity null** for the
-  atlas projections (the 44 leading weights of each factor are reassigned to
-  expression-matched surrogate genes with all other weights held fixed,
-  10,000 permutations, seed 42) and a traceable embryo-level summary table that
-  makes the Benjamini–Hochberg column reproducible. Ships the trimmed input
-  submatrix `processed/m26_atlas_expr_E0E10_weighted.csv` (829 E0–E10 cells ×
-  2,552 weighted genes) and resolves script paths relative to the archive, so
-  both new scripts run unedited after extraction. No existing result file
-  changed. See `ADDENDUM_v3.3.md`.
+**Read the `_primary` files.** Every quantity in the manuscript resolves to a file
+whose name contains `primary`: `processed/m4_mofa/primary_v2/` (weights, factor
+scores, R², both input views, the 7 × 7 factor mapping, six-set leave-one-factor-
+out, posterior arrays), `processed/m4_mofa/**/*_primary*.csv`,
+`processed/m4_mofa/geneset_test/Table_2_primary.csv`,
+`processed/perturbation/*_primary*.csv`, and the scripts in `code/primary_v2/`.
+`MANIFEST.csv` marks each file with `current`.
+
+Three earlier fits stay in the archive, all marked `current=false`, and none of
+them reproduces a manuscript number: the **v3** fit (`*_v3` files) submitted with
+the previous revision, the **v2** fit (`*_v2` files) from the original
+submission, and the **pre-correction stage encoding** of the displacement
+analysis (`code/m5b_stage_matched_displacement.py`,
+`processed/m5_stage_matched/`). Factor numbering is *not* interchangeable between
+fits — `MODEL_LINEAGE.md` maps which file belongs to which fit and which
+manuscript element reads it. One legacy trap is worth naming: the v2 table
+`processed/m4_mofa/factor_cross_view_v2.csv` reports F1 = 0.837 and F2 = 0.022
+because that model rotated the factors differently; those are not the
+manuscript's cross-view correlations. Use
+`processed/m4_mofa/primary_v2/factor_mapping_7x7.csv` instead.
+
+**These `_vN` suffixes are modelling rounds, not the release version.** The archive
+is version 3.0 and still ships `_v2` and `_v3` outputs; `v3` in a file name never
+means "release 3.0", and no `_vN` file was renamed when the release was renumbered.
+
+**Version history.** Earlier archive releases were **v1.0** (2026-08-24, initial
+archive) and **v2.0** (2026-09-20, original submission analysis). Between 2026-12-04 and
+2026-12-14 the archive was then rebuilt as a series of **internal drafts**, labelled
+`v3.0` … `v3.7`:
+
+| Draft | Date | What it changed |
+|---|---|---|
+| `v3.0` | 2026-12-04 | v3 variance decomposition, embryo-level NB-GLM, formal-orthology cross-species permutation, single-ZGA-TF comparison, atlas revised to 1,910 cells with GSE164812 removed to keep SRP301735 independent |
+| `v3.1` | 2026-12-07 | MOFA+ input matrices, genome-wide promoter-CpG Mann–Whitney test, stage-matched displacement and Waddington-OT sensitivity outputs |
+| `v3.2` | 2026-12-10 | F1 stability tables now state which view each weight came from; archived factor weights of all eleven fitted models (`stability_all_factors_v3.npz`) so derived metrics can be recomputed without retraining |
+| `v3.3` | 2026-12-10 | gene-identity null for the atlas projections (44 leading weights reassigned to expression-matched surrogates, 10,000 permutations, seed 42) and a traceable embryo-level summary that makes the BH column reproducible |
+| `v3.4` | 2026-12-10 | three reproducibility gaps found by auditing the archive the way a reviewer would; adds the per-factor cross-view correlation, the factor-number sensitivity and the tabulated 44-gene recovery, each with its script. **The only draft ever deposited** (record 25053072); withdrawn with this release |
+| `v3.5` | 2026-12-11 | figure-side traceability: the five tables needed to redraw Fig. 4 and Fig. 6 and to reproduce Supp. Figs. S7/S8 |
+| `v3.6` | 2026-12-12 | preprocessing sensitivity made reproducible; full gene-span + keep-true-zero chain; F1 methylation variance 57.83% → 61.00% |
+| `v3.7` | — | the primary fit. Never deposited: its own stage-encoding correction landed after the first build. Renumbered **3.0** and released here |
+
+Those draft labels order amongst themselves only — `3.0` is a fresh start, so it is not
+"older" than `v3.4`. The release is 3.0 because it is the first release of the primary fit,
+and it is the only build a reader of the manuscript needs; the draft addenda
+(`ADDENDUM_v3.1.md` … `ADDENDUM_v3.7.md`) are kept in the repository tree but are **not
+shipped** inside the archive, which carries one self-contained `ADDENDUM_3.0.md`.
 
 ## Data availability
 
@@ -78,12 +101,19 @@ and SRA conversion with **sratoolkit** (`fasterq-dump`).
 
 ```
 Porcine-MZT-multiomics/
-├── code/            # analysis scripts (Python + bash)
-├── processed/       # intermediate / processed result tables (CSV, TXT)
-├── requirements.txt # Python dependencies
-├── LICENSE          # MIT
-├── CITATION.cff     # citation metadata (Zenodo)
-└── README.md        # this file
+├── code/                 # analysis scripts (Python + bash)
+│   └── primary_v2/       # the 15 scripts that produce the manuscript's numbers
+├── processed/            # intermediate / processed result tables (CSV, TXT)
+│   ├── m4_mofa/primary_v2/   # primary-model weights, scores, R², input views
+│   ├── pins/                 # frozen 2,552-gene list + reproducibility verdict
+│   └── m5_stage_corrected/   # corrected-stage displacement chain
+├── MANIFEST.csv          # path, bytes, md5, role, current — for every entry
+├── MODEL_LINEAGE.md      # which file belongs to which fit
+├── ADDENDUM_3.0.md      # what this release contains, and why it was rebuilt
+├── requirements.txt      # Python dependencies
+├── LICENSE               # MIT
+├── CITATION.cff          # citation metadata (Zenodo)
+└── README.md             # this file
 ```
 
 ## Requirements
@@ -106,19 +136,48 @@ The scripts fall into two groups, and it matters which one a given script
 belongs to.
 
 **Tier 1 — runs on the archived data alone.** These scripts read only files in
-`processed/` and reproduce the numbers reported in the manuscript: the four
-gene-set permutation tests (`verify_table2_geneset_perm_v3.py`), the
-embryo-level summary and its BH column (`make_embryo_level_summary.py`), the
-atlas projections and their gene-identity null
-(`m26_projection_expr_matched_null.py`), the factor dynamics and stability
-metrics (`m25c_v3_lofo_bootstrap.py`), the genome-wide promoter-CpG test
-(`cpg_genomewide_mwu_v3.py`), the stage-matched displacement and OT sensitivity
-(`m5b_stage_matched_displacement.py`,
-`m5_wot_sensitivity_no_gse164812.py`), and the two consistency checks that
-re-derive the headline counts from the stored tables (`verify_numbers.py`,
-`verify_fig2d_fig8.py`). Paths resolve relative to the archive, so these run
-after extraction without editing, provided the Python dependencies in
-`requirements.txt` are installed.
+`processed/` and reproduce the numbers reported in the manuscript. The entry
+points for the manuscript's own quantities are all in `code/primary_v2/`:
+
+| Manuscript quantity | Script | Stored result |
+| --- | --- | --- |
+| Table 2 empirical P values (expression-matched permutation, 10,000 replicates, seed 42) | `make_table2_primary.py` | `geneset_test/Table_2_primary.csv` |
+| embryo-level NB2 GLM per set (six sets) | `embryo_perm_f4f5.py` (adds F4/F5 to the four-set run) | `embryo_pseudobulk_deseq2_v3/geneset_test_embryo_pseudobulk_nbglm_primary_v2.csv` |
+| embryo-level bootstrap interval, B = 2,000, unit = embryo | `bootstrap_f3_primary.py` | `embryo_pseudobulk_deseq2_v3/bootstrap_ci_summary_nbglm_primary_F3.csv` |
+| all-zero-in-parthenogenetic gene accounting (13 genes) | `per_set_zero_detectable.py` | `geneset_test/geneset_zero_detail_primary.csv` |
+| six-set leave-one-factor-out | `lofo_stage_six_primary.py` | `m4_mofa/primary_v2/lofo_stage_six_primary.csv` |
+| promoter-CpG metrics and matched background | `cpg_primary_recompute.py` | `cpg_primary_metrics.json`, `cpg_matched_analysis_primary/` |
+| 2,552-gene set provenance | `reproduce_2552_gene_set.py` | `pins/gene_set_2552_repro.json` |
+| seven-factor model (weights, scores, R², views) | `build_primary_model.py` | `m4_mofa/primary_v2/` |
+
+Two scope notes on that table. `bootstrap_ci_summary_nbglm_primary_F1/F2/F4/F5/F6.csv`
+are shipped as stored results, but only the F3 interval — the one the manuscript
+prints in the text — ships with the script that recomputes it; the other five were
+produced by the same six-set run and are not separately re-derivable from this
+archive. `code/primary_v2/m16d_nbglm_embryo_primary.py` is kept only because the
+six-set files were built on top of it: it is the **four**-set run (F1/F2/F3/F6),
+its header says so, its output file names carry a `__SUPERSEDED` suffix, and
+re-running it will not reproduce the manuscript's values.
+
+The displacement analysis is `code/m5c_corrected_stage_displacement.py` against
+`processed/m5_stage_corrected/`; the figure script is
+`code/regenerate_fig_s13_waddington.py`. Its Fig. 9B panel recomputes the
+per-stage cell counts, the embryo/donor-resampled bootstrap intervals and the
+individual-cell scatter from `processed/m5_ot_displacement.csv`, so nothing on
+that panel depends on an unshipped table.
+
+Supporting checks that still read the v3 fit are retained unchanged — the 44-gene
+set recovery across the nine archived refits
+(`verify_44gene_set_recovery_v3.py`), the factor-number variance sensitivity,
+which refits the model four times and therefore needs `mofapy2`
+(`m13c_nfactors_variance_sensitivity_v3.py`), the cross-species permutation of
+the formal orthology mapping (`recompute_cross_species_v2.py`), and the two
+consistency checks that re-derive headline counts from the stored tables
+(`verify_numbers.py`, `verify_fig2d_fig8.py`). Paths resolve relative to the
+archive for the tier-1 scripts, so these run after extraction without editing,
+provided the Python dependencies in `requirements.txt` are installed. The
+`code/primary_v2/` scripts were written for the working tree and carry absolute
+`BASE` paths; set those to the extracted directory before running them.
 
 **Tier 2 — additionally needs raw or external data.** These read files that are
 not redistributed here and must be obtained first:
@@ -172,9 +231,11 @@ of 6,860 tested; 198 genes reach `padj < 0.05`, of which 119 also exceed
 
 ## Scripts (`code/`)
 
-The `code/` directory contains the full analysis pipeline (145 v1/v2 scripts
-plus the v3 reanalysis scripts listed below),
-organized by analysis module. The main modules are:
+The `code/` directory contains the full analysis pipeline (178 Python scripts
+plus the shell drivers), organized by analysis module. The 15 scripts under
+`code/primary_v2/` are the ones that produce the manuscript's numbers; everything
+else is either upstream preprocessing, a figure builder, or a check. The main
+modules are:
 
 | Module | Purpose |
 | --- | --- |
@@ -206,11 +267,15 @@ organized by analysis module. The main modules are:
 > summary table including the BH column),
 > `zga_tf_ivf_pa_v3.py` (see manuscript Methods for each script's role).
 >
-> Note: the MOFA+ factor training step produces the tables in `processed/`
-> (e.g. `m4_mofa/mofa_multiomics_factors_v2.csv`,
-> `m4_mofa/mofa_multiomics_weights_RNA_v2.csv`). MOFA+ can be run with
-> `mofapy2` (Python) or the `MOFA2` Bioconductor R package; the trained outputs
-> are provided here so the downstream analyses are fully reproducible.
+> Note: the MOFA+ training step for the primary model is
+> `code/primary_v2/build_primary_model.py`; its outputs are in
+> `processed/m4_mofa/primary_v2/` (`weights_RNA_primary.csv`,
+> `weights_METH_primary.csv`, `factors_primary.csv`, `r2_primary.csv`, the two
+> input views and the posterior arrays). The `_v3` and `_v2` fitted tables in the
+> same directory belong to the earlier fits and are marked `current=false`.
+> MOFA+ can be run with `mofapy2` (Python) or the `MOFA2` Bioconductor R package;
+> the trained outputs are provided here so the downstream analyses are fully
+> reproducible.
 
 ## License
 
@@ -224,5 +289,5 @@ identifies a candidate RNA-dominant module reduced in parthenogenetic embryos.
 
 Code archive: Zenodo, **concept DOI 10.5281/zenodo.22079172**
 (https://doi.org/10.5281/zenodo.22079172), which always resolves to the latest
-released version — currently **v3.3** (2026-12-10). Cite the concept DOI rather
+released version — currently **3.0** (2026-12-14). Cite the concept DOI rather
 than a version-specific DOI so that readers are taken to the current release.

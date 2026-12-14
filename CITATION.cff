@@ -8,8 +8,8 @@ authors:
     given-names: "Zenghui"
   - family-names: "Pei"
     given-names: "Yangli"
-version: "v3.3"
-date-released: "2026-12-10"
+version: "3.0"
+date-released: "2026-12-14"
 repository-code: "https://github.com/peiziyang/Porcine-MZT-multiomics"
 url: "https://zenodo.org/records/22079172"
 identifiers:
@@ -21,16 +21,18 @@ abstract: >-
   "Multi-omics profiling of porcine GV oocytes identifies a candidate
   RNA-dominant module reduced in parthenogenetic embryos" (Theriogenology,
   under revision).
-  Version 3.0 introduced the v3 variance decomposition of the MOFA+ model.
-  Version 3.1 added the MOFA+ input matrices, the genome-wide promoter-CpG
-  Mann-Whitney test, and the stage-matched displacement and Waddington-OT
-  sensitivity outputs. Version 3.2 corrects the F1 stability tables so that
-  each row states which MOFA view (methylation or RNA) its weights came from,
-  and adds the archived factor weights of all eleven fitted models so that
-  derived metrics can be recomputed without retraining. Version 3.3 adds a
-  gene-identity null for the atlas projections (expression-matched surrogate
-  genes for the 44 leading weights, all other weights held fixed, 10,000
-  permutations) and a traceable embryo-level summary table.
+  This release (3.0) ships the primary MOFA+ model the manuscript reports:
+  seven factors fitted on ln(CPM+1) RNA against a 2,552-gene denominator with
+  gene-span keep-zero methylation, together with every result file the
+  Supplementary Tables cite, the scripts in code/primary_v2/ that produce them,
+  a primary-aware current flag in MANIFEST.csv, and MODEL_LINEAGE.md mapping
+  each file to the fit it belongs to. It also corrects the atlas stage encoding
+  used by the optimal-transport analysis (GSE168106 annotates 4-cell and 8-cell
+  as E3, not E4 and E5), recomputes every per-cell displacement against E1-E3
+  references, and draws Figure 9B with the individual cells behind each mean
+  plus embryo-level bootstrap intervals. No reported mean changed.
+  Earlier v3.x labels refer to internal drafts of this archive, not to releases;
+  the one draft that was ever deposited has been withdrawn with this release.
   v2-semantics outputs are retained as superseded historical comparison.
 keywords:
   - "porcine"
